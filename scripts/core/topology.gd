@@ -7,13 +7,13 @@ extends RefCounted
 
 const DIRS: Array[String] = ["N", "E", "S", "W"]
 const DIR_ORDER: Dictionary = {"N": 0, "E": 1, "S": 2, "W": 3}
-const OPPOSITE_DIR: Dictionary = {"N": "S", "E": "W", "S": "N", "W": "E"}
-const SEAM_OVERLAP_EPS: float = 0.05
-const OPENING_ALIGN_EPS: float = 0.18
+const OPP_DIR: Dictionary = {"N": "S", "E": "W", "S": "N", "W": "E"}
+const SEAM_EPS: float = 0.05
+const OPEN_EPS: float = 0.18
 
 
-static func build_board(mission_cfg: Dictionary, tiles_db: Dictionary, existing_state: CoreState.GameState = null) -> CoreState.GameState:
-	var state: CoreState.GameState = existing_state if existing_state != null else CoreState.GameState.new()
+static func build_board(mission_cfg: Dictionary, tiles_db: Dictionary, existing: CoreState.GameState = null) -> CoreState.GameState:
+	var state: CoreState.GameState = existing if existing != null else CoreState.GameState.new()
 	state.zones.clear()
 	state.zone_aliases.clear()
 	state.buildings.clear()
@@ -21,598 +21,427 @@ static func build_board(mission_cfg: Dictionary, tiles_db: Dictionary, existing_
 	state.mission_id = String(mission_cfg.get("mission_id", ""))
 	state.mission_special_rules = mission_cfg.get("special_rules", {}).duplicate(true)
 
-	var raw_zones: Dictionary = {}
-	var placed_by_grid: Dictionary = {}
+	var raw: Dictionary = {}
+	var by_grid: Dictionary = {}
 	var placed_list: Array[Dictionary] = []
-
-	for entry_v: Variant in mission_cfg.get("layout", []):
-		var entry: Dictionary = entry_v
-		var tile_id: String = String(entry.get("tile_id", ""))
-		var tile_def: Dictionary = tiles_db.get(tile_id, {})
-		if tile_def.is_empty():
+	for e_v: Variant in mission_cfg.get("layout", []):
+		var e: Dictionary = e_v
+		var tid: String = String(e.get("tile_id", ""))
+		var tdef: Dictionary = tiles_db.get(tid, {})
+		if tdef.is_empty():
 			continue
-		var gpos: Array = entry.get("grid_pos", [0, 0])
-		var gx: int = int(gpos[0])
-		var gy: int = int(gpos[1])
-		var rot_steps: int = int(posmod(int(entry.get("rotation_deg", 0)), 360) / 90)
-		var placed: Dictionary = {
-			"tile_id": tile_id,
-			"gx": gx,
-			"gy": gy,
-			"rot_steps": rot_steps,
-			"tile_def": tile_def,
-			"raw_ids": [],
-			"edge_openings": [],
+		var gp: Array = e.get("grid_pos", [0, 0])
+		var p: Dictionary = {
+			"tile_id": tid, "gx": int(gp[0]), "gy": int(gp[1]),
+			"rot": int(posmod(int(e.get("rotation_deg", 0)), 360) / 90),
+			"def": tdef, "raw_ids": [], "openings": [],
 		}
-		_register_tile_raw_zones(placed, raw_zones)
-		_register_tile_edge_openings(placed)
-		placed_by_grid[Vector2i(gx, gy)] = placed
-		placed_list.append(placed)
+		_collect_tile_data(p, raw)
+		by_grid[Vector2i(p["gx"], p["gy"])] = p
+		placed_list.append(p)
 
-	var uf_parent: Dictionary = {}
-	for raw_id_v: Variant in raw_zones.keys():
-		var rid: String = String(raw_id_v)
-		uf_parent[rid] = rid
+	var uf: Dictionary = {}
+	for rid_v: Variant in raw.keys():
+		uf[String(rid_v)] = String(rid_v)
 
-	var cross_building_links: Array[Dictionary] = []
-	_process_cross_tile_seams(placed_list, placed_by_grid, raw_zones, uf_parent, cross_building_links)
-	_materialize_merged_zones(state, raw_zones, uf_parent)
-	_wire_internal_connections(state, placed_list, raw_zones)
-	_wire_cross_building_links(state, cross_building_links)
-	_wire_mission_doors(state, mission_cfg, raw_zones)
-	_sort_all_zone_edges(state)
-	_compute_building_compartments(state, mission_cfg)
+	var cross_links: Array[Dictionary] = []
+	_stitch_seams(placed_list, by_grid, raw, uf, cross_links)
+	_materialize_zones(state, raw, uf)
+	_wire_edges(state, placed_list, raw, cross_links, mission_cfg)
+	_build_compartments(state, mission_cfg)
 	return state
 
 
-static func can_walk(state: CoreState.GameState, from_zone_id: String, to_zone_id: String) -> bool:
-	var a: String = state.resolve_zone_id(from_zone_id)
-	var b: String = state.resolve_zone_id(to_zone_id)
+static func can_walk(state: CoreState.GameState, from_id: String, to_id: String) -> bool:
+	var a: String = state.resolve_zone_id(from_id)
+	var b: String = state.resolve_zone_id(to_id)
 	if a == b or not state.zones.has(a) or not state.zones.has(b):
 		return false
-	var za: CoreState.ZoneState = state.zones[a]
-	for edge: CoreState.ZoneEdge in za.edges:
-		if edge.target_zone_id == b and _is_edge_open(state, edge):
+	for e: CoreState.ZoneEdge in (state.zones[a] as CoreState.ZoneState).edges:
+		if e.target_zone_id == b and _edge_open(state, e):
 			return true
 	return false
 
 
-static func can_drive(state: CoreState.GameState, from_zone_id: String, to_zone_id: String) -> bool:
-	var a: String = state.resolve_zone_id(from_zone_id)
-	var b: String = state.resolve_zone_id(to_zone_id)
+static func can_drive(state: CoreState.GameState, from_id: String, to_id: String) -> bool:
+	var a: String = state.resolve_zone_id(from_id)
+	var b: String = state.resolve_zone_id(to_id)
 	if a == b or not state.zones.has(a) or not state.zones.has(b):
 		return false
 	var za: CoreState.ZoneState = state.zones[a]
 	var zb: CoreState.ZoneState = state.zones[b]
 	if za.zone_type != CoreState.ZoneType.STREET or zb.zone_type != CoreState.ZoneType.STREET:
 		return false
-	for edge: CoreState.ZoneEdge in za.edges:
-		if edge.target_zone_id == b and edge.link_type == CoreState.LinkType.STREET_CROSSING:
+	for e: CoreState.ZoneEdge in za.edges:
+		if e.target_zone_id == b and e.link_type == CoreState.LinkType.STREET_CROSSING:
 			return true
 	return false
 
 
-static func check_los(state: CoreState.GameState, from_zone_id: String, to_zone_id: String) -> Dictionary:
-	var a: String = state.resolve_zone_id(from_zone_id)
-	var b: String = state.resolve_zone_id(to_zone_id)
+static func check_los(state: CoreState.GameState, from_id: String, to_id: String) -> Dictionary:
+	var a: String = state.resolve_zone_id(from_id)
+	var b: String = state.resolve_zone_id(to_id)
 	if not state.zones.has(a) or not state.zones.has(b):
 		return {"visible": false, "distance": -1}
 	if a == b:
 		return {"visible": true, "distance": 0}
 
 	var za: CoreState.ZoneState = state.zones[a]
-	var best_dist: int = -1
-
+	var best: int = -1
 	if za.zone_type == CoreState.ZoneType.STREET:
-		for dir: String in DIRS:
-			var d: int = _trace_street_ray(state, a, b, dir, 0, true)
-			if d >= 0 and (best_dist < 0 or d < best_dist):
-				best_dist = d
+		for d: String in DIRS:
+			best = _min_pos(best, _ray(state, a, b, d, 0, true))
 	else:
-		for edge: CoreState.ZoneEdge in za.edges:
-			if not _is_edge_open(state, edge):
+		for e: CoreState.ZoneEdge in za.edges:
+			if not _edge_open(state, e) or not state.zones.has(e.target_zone_id):
 				continue
-			var nz: CoreState.ZoneState = state.zones.get(edge.target_zone_id, null)
-			if nz == null:
-				continue
-			if nz.zone_type == CoreState.ZoneType.BUILDING:
-				if nz.zone_id == b and (best_dist < 0 or 1 < best_dist):
-					best_dist = 1
-			elif nz.zone_type == CoreState.ZoneType.STREET and edge.link_type == CoreState.LinkType.DOOR:
-				if nz.zone_id == b and (best_dist < 0 or 1 < best_dist):
-					best_dist = 1
-				var d: int = _trace_street_ray(state, nz.zone_id, b, edge.direction, 1, false)
-				if d >= 0 and (best_dist < 0 or d < best_dist):
-					best_dist = d
-
-	return {"visible": best_dist >= 0, "distance": best_dist}
+			var nz: CoreState.ZoneState = state.zones[e.target_zone_id]
+			if nz.zone_type == CoreState.ZoneType.BUILDING and nz.zone_id == b:
+				best = _min_pos(best, 1)
+			elif nz.zone_type == CoreState.ZoneType.STREET and e.link_type == CoreState.LinkType.DOOR:
+				if nz.zone_id == b:
+					best = _min_pos(best, 1)
+				best = _min_pos(best, _ray(state, nz.zone_id, b, e.direction, 1, false))
+	return {"visible": best >= 0, "distance": best}
 
 
-static func get_zombie_next_steps(state: CoreState.GameState, from_zone_id: String, target_zones: Array[String]) -> Array[String]:
-	var start: String = state.resolve_zone_id(from_zone_id)
+static func get_zombie_next_steps(state: CoreState.GameState, from_id: String, target_zones: Array[String]) -> Array[String]:
+	var start: String = state.resolve_zone_id(from_id)
 	if not state.zones.has(start) or target_zones.is_empty():
 		return []
-
 	var targets: Array[String] = []
-	var target_set: Dictionary = {}
+	var tset: Dictionary = {}
 	for raw_t: String in target_zones:
 		var t: String = state.resolve_zone_id(raw_t)
-		if state.zones.has(t) and not target_set.has(t):
-			target_set[t] = true
+		if state.zones.has(t) and not tset.has(t):
+			tset[t] = true
 			targets.append(t)
-	if targets.is_empty() or target_set.has(start):
+	if targets.is_empty() or tset.has(start):
 		return []
 
-	var dist_open: Dictionary = _reverse_bfs(state, targets, false)
-	if dist_open.has(start):
-		return _pick_best_next_steps(state, start, dist_open)
-
-	var dist_all: Dictionary = _reverse_bfs(state, targets, true)
-	if not dist_all.has(start):
+	var dist: Dictionary = _rev_bfs(state, targets, false)
+	if not dist.has(start):
+		dist = _rev_bfs(state, targets, true)
+	if not dist.has(start):
 		return []
-	return _pick_best_next_steps(state, start, dist_all)
 
-
-static func _trace_street_ray(state: CoreState.GameState, start_street: String, target_id: String, dir: String, base_dist: int, allow_enter_building: bool) -> int:
-	var cur_id: String = start_street
-	var dist: int = base_dist
-	var visited: Dictionary = {cur_id: true}
-	var best: int = -1
-
-	while true:
-		var cur_zone: CoreState.ZoneState = state.zones.get(cur_id, null)
-		if cur_zone == null:
-			break
-		var next_street: String = ""
-		for edge: CoreState.ZoneEdge in cur_zone.edges:
-			if edge.direction != dir or not _is_edge_open(state, edge):
-				continue
-			var nz: CoreState.ZoneState = state.zones.get(edge.target_zone_id, null)
-			if nz == null:
-				continue
-			if nz.zone_type == CoreState.ZoneType.BUILDING:
-				if allow_enter_building and nz.zone_id == target_id:
-					var cand: int = dist + 1
-					if best < 0 or cand < best:
-						best = cand
-			elif nz.zone_type == CoreState.ZoneType.STREET:
-				if not visited.has(nz.zone_id):
-					if nz.zone_id == target_id:
-						var cand2: int = dist + 1
-						if best < 0 or cand2 < best:
-							best = cand2
-					if next_street.is_empty():
-						next_street = nz.zone_id
-		if next_street.is_empty():
-			break
-		visited[next_street] = true
-		cur_id = next_street
-		dist += 1
-	return best
-
-
-static func _reverse_bfs(state: CoreState.GameState, targets: Array[String], treat_all_doors_open: bool) -> Dictionary:
-	var dist: Dictionary = {}
-	var queue: Array[String] = []
-	for t: String in targets:
-		dist[t] = 0
-		queue.append(t)
-
-	var head: int = 0
-	while head < queue.size():
-		var cur: String = queue[head]
-		head += 1
-		var cur_d: int = int(dist[cur])
-		var cz: CoreState.ZoneState = state.zones[cur]
-		for edge: CoreState.ZoneEdge in cz.edges:
-			if not treat_all_doors_open and not _is_edge_open(state, edge):
-				continue
-			var nb: String = edge.target_zone_id
-			if not dist.has(nb):
-				dist[nb] = cur_d + 1
-				queue.append(nb)
-	return dist
-
-
-static func _pick_best_next_steps(state: CoreState.GameState, start: String, dist_map: Dictionary) -> Array[String]:
-	var start_d: int = int(dist_map[start])
-	var cz: CoreState.ZoneState = state.zones[start]
-	var candidates: Array[CoreState.ZoneEdge] = []
-	for edge: CoreState.ZoneEdge in cz.edges:
-		var nb: String = edge.target_zone_id
-		if dist_map.has(nb) and int(dist_map[nb]) == start_d - 1:
-			if _is_edge_open(state, edge):
-				candidates.append(edge)
-
-	candidates.sort_custom(_compare_edges)
+	var want: int = int(dist[start]) - 1
+	var cands: Array[CoreState.ZoneEdge] = []
+	for e: CoreState.ZoneEdge in (state.zones[start] as CoreState.ZoneState).edges:
+		if dist.has(e.target_zone_id) and int(dist[e.target_zone_id]) == want and _edge_open(state, e):
+			cands.append(e)
+	cands.sort_custom(_cmp_edge)
 	var out: Array[String] = []
 	var seen: Dictionary = {}
-	for e: CoreState.ZoneEdge in candidates:
+	for e: CoreState.ZoneEdge in cands:
 		if not seen.has(e.target_zone_id):
 			seen[e.target_zone_id] = true
 			out.append(e.target_zone_id)
 	return out
 
 
-static func _is_edge_open(state: CoreState.GameState, edge: CoreState.ZoneEdge) -> bool:
-	if edge.link_type == CoreState.LinkType.STREET_CROSSING or edge.link_type == CoreState.LinkType.INTERIOR_OPENING:
+static func _ray(state: CoreState.GameState, cur: String, target: String, dir: String, dist: int, enter_bldg: bool) -> int:
+	var visited: Dictionary = {cur: true}
+	var best: int = -1
+	while state.zones.has(cur):
+		var nxt_st: String = ""
+		for e: CoreState.ZoneEdge in (state.zones[cur] as CoreState.ZoneState).edges:
+			if e.direction != dir or not _edge_open(state, e) or not state.zones.has(e.target_zone_id):
+				continue
+			var nz: CoreState.ZoneState = state.zones[e.target_zone_id]
+			if nz.zone_type == CoreState.ZoneType.BUILDING:
+				if enter_bldg and nz.zone_id == target:
+					best = _min_pos(best, dist + 1)
+			elif not visited.has(nz.zone_id):
+				if nz.zone_id == target:
+					best = _min_pos(best, dist + 1)
+				if nxt_st.is_empty():
+					nxt_st = nz.zone_id
+		if nxt_st.is_empty():
+			break
+		visited[nxt_st] = true
+		cur = nxt_st
+		dist += 1
+	return best
+
+
+static func _rev_bfs(state: CoreState.GameState, targets: Array[String], all_doors: bool) -> Dictionary:
+	var dist: Dictionary = {}
+	var q: Array[String] = []
+	for t: String in targets:
+		dist[t] = 0
+		q.append(t)
+	var head: int = 0
+	while head < q.size():
+		var cur: String = q[head]
+		head += 1
+		var nd: int = int(dist[cur]) + 1
+		for e: CoreState.ZoneEdge in (state.zones[cur] as CoreState.ZoneState).edges:
+			if (all_doors or _edge_open(state, e)) and not dist.has(e.target_zone_id):
+				dist[e.target_zone_id] = nd
+				q.append(e.target_zone_id)
+	return dist
+
+
+static func _edge_open(state: CoreState.GameState, e: CoreState.ZoneEdge) -> bool:
+	if e.link_type != CoreState.LinkType.DOOR:
 		return true
-	if edge.link_type == CoreState.LinkType.DOOR:
-		var door: CoreState.DoorState = state.doors.get(edge.door_id, null)
-		return door != null and door.state == CoreState.DoorStatus.OPEN
-	return false
+	var d: CoreState.DoorState = state.doors.get(e.door_id, null)
+	return d != null and d.state == CoreState.DoorStatus.OPEN
 
 
-static func _register_tile_raw_zones(placed: Dictionary, raw_zones: Dictionary) -> void:
-	var tile_id: String = String(placed["tile_id"])
-	var tile_def: Dictionary = placed["tile_def"]
-	var gx: int = int(placed["gx"])
-	var gy: int = int(placed["gy"])
-	var rot_steps: int = int(placed["rot_steps"])
+static func _collect_tile_data(p: Dictionary, raw: Dictionary) -> void:
+	var tid: String = String(p["tile_id"])
+	var tdef: Dictionary = p["def"]
+	var gx: int = int(p["gx"])
+	var gy: int = int(p["gy"])
+	var rot: int = int(p["rot"])
+	var mh_map: Dictionary = {}
+	for m_v: Variant in tdef.get("manholes", []):
+		var m_zid: String = String((m_v as Dictionary).get("zone_id", ""))
+		mh_map[m_zid] = int(mh_map.get(m_zid, 0)) + 1
 
-	var manhole_counts: Dictionary = {}
-	for mh_v: Variant in tile_def.get("manholes", []):
-		var mh: Dictionary = mh_v
-		var m_zid: String = String(mh.get("zone_id", ""))
-		manhole_counts[m_zid] = int(manhole_counts.get(m_zid, 0)) + 1
-
-	for z_v: Variant in tile_def.get("zones", []):
+	for z_v: Variant in tdef.get("zones", []):
 		var z: Dictionary = z_v
-		var local_id: String = String(z.get("id", ""))
-		var raw_id: String = "%s:%s" % [tile_id, local_id]
-		var bbox_arr: Array = z.get("bbox_norm", [0.0, 0.0, 1.0, 1.0])
-		var world_bbox: Rect2 = _rotate_bbox(bbox_arr, rot_steps, gx, gy)
-		var c_arr: Array = z.get("center_norm", [0.5, 0.5])
-		var world_center: Vector2 = _rotate_point(Vector2(float(c_arr[0]), float(c_arr[1])), rot_steps) + Vector2(gx, gy)
-
-		var rot_edges: Array[String] = []
-		for e_v: Variant in z.get("tile_edges", []):
-			rot_edges.append(_rotate_dir(String(e_v), rot_steps))
-
-		var mh_cnt: int = int(manhole_counts.get(local_id, 0))
-		if mh_cnt == 0 and bool(z.get("has_manhole", false)):
-			mh_cnt = 1
-
-		var ztype_str: String = String(z.get("type", "street"))
-		var ztype: int = CoreState.ZoneType.BUILDING if ztype_str == "building" else CoreState.ZoneType.STREET
-		var searchable: bool = bool(z.get("searchable", ztype == CoreState.ZoneType.BUILDING))
-		raw_zones[raw_id] = {
-			"raw_id": raw_id,
-			"tile_id": tile_id,
-			"local_id": local_id,
-			"zone_type": ztype,
-			"world_bbox": world_bbox,
-			"world_center": world_center,
-			"rot_edges": rot_edges,
-			"manhole_count": mh_cnt,
-			"is_searchable": searchable,
+		var lid: String = String(z.get("id", ""))
+		var rid: String = "%s:%s" % [tid, lid]
+		var ztype: int = CoreState.ZoneType.BUILDING if String(z.get("type", "street")) == "building" else CoreState.ZoneType.STREET
+		var redges: Array[String] = []
+		for ev: Variant in z.get("tile_edges", []):
+			redges.append(_rot_dir(String(ev), rot))
+		var mh: int = int(mh_map.get(lid, 0))
+		if mh == 0 and bool(z.get("has_manhole", false)):
+			mh = 1
+		var c: Array = z.get("center_norm", [0.5, 0.5])
+		raw[rid] = {
+			"tile_id": tid, "zone_type": ztype, "rot_edges": redges, "manholes": mh,
+			"searchable": bool(z.get("searchable", ztype == CoreState.ZoneType.BUILDING)),
+			"bbox": _rot_bbox(z.get("bbox_norm", [0.0, 0.0, 1.0, 1.0]), rot, gx, gy),
+			"center": _rot_pt(Vector2(float(c[0]), float(c[1])), rot) + Vector2(gx, gy),
 		}
-		placed["raw_ids"].append(raw_id)
+		p["raw_ids"].append(rid)
 
-
-static func _register_tile_edge_openings(placed: Dictionary) -> void:
-	var tile_id: String = String(placed["tile_id"])
-	var tile_def: Dictionary = placed["tile_def"]
-	var gx: int = int(placed["gx"])
-	var gy: int = int(placed["gy"])
-	var rot_steps: int = int(placed["rot_steps"])
-
-	for op_v: Variant in tile_def.get("tile_edge_openings", []):
+	for op_v: Variant in tdef.get("tile_edge_openings", []):
 		var op: Dictionary = op_v
-		var local_id: String = String(op.get("zone_id", ""))
-		var rot_edge: String = _rotate_dir(String(op.get("edge", "")), rot_steps)
-		var p_arr: Array = op.get("pos_norm", [0.5, 0.5])
-		var world_pos: Vector2 = _rotate_point(Vector2(float(p_arr[0]), float(p_arr[1])), rot_steps) + Vector2(gx, gy)
-		placed["edge_openings"].append({
-			"raw_id": "%s:%s" % [tile_id, local_id],
-			"edge": rot_edge,
-			"world_pos": world_pos,
+		var pos: Array = op.get("pos_norm", [0.5, 0.5])
+		p["openings"].append({
+			"raw_id": "%s:%s" % [tid, String(op.get("zone_id", ""))],
+			"edge": _rot_dir(String(op.get("edge", "")), rot),
+			"pos": _rot_pt(Vector2(float(pos[0]), float(pos[1])), rot) + Vector2(gx, gy),
 		})
 
 
-static func _process_cross_tile_seams(
-	placed_list: Array[Dictionary],
-	placed_by_grid: Dictionary,
-	raw_zones: Dictionary,
-	uf_parent: Dictionary,
-	cross_building_links: Array[Dictionary]
-) -> void:
-	var neighbor_specs: Array[Dictionary] = [
-		{"dx": 1, "dy": 0, "edge_a": "E", "edge_b": "W", "axis": "y"},
-		{"dx": 0, "dy": 1, "edge_a": "S", "edge_b": "N", "axis": "x"},
-	]
-	for placed_a: Dictionary in placed_list:
-		var gx: int = int(placed_a["gx"])
-		var gy: int = int(placed_a["gy"])
-		for spec: Dictionary in neighbor_specs:
-			var nb_key: Vector2i = Vector2i(gx + int(spec["dx"]), gy + int(spec["dy"]))
-			if not placed_by_grid.has(nb_key):
+static func _stitch_seams(placed_list: Array[Dictionary], by_grid: Dictionary, raw: Dictionary, uf: Dictionary, cross_links: Array[Dictionary]) -> void:
+	var specs: Array[Array] = [[1, 0, "E", "W", true], [0, 1, "S", "N", false]]
+	for pa: Dictionary in placed_list:
+		for sp: Array in specs:
+			var nb_key: Vector2i = Vector2i(int(pa["gx"]) + int(sp[0]), int(pa["gy"]) + int(sp[1]))
+			if not by_grid.has(nb_key):
 				continue
-			var placed_b: Dictionary = placed_by_grid[nb_key]
-			var edge_a: String = String(spec["edge_a"])
-			var edge_b: String = String(spec["edge_b"])
-			var axis: String = String(spec["axis"])
-
-			for rid_a: String in placed_a["raw_ids"]:
-				var za: Dictionary = raw_zones[rid_a]
-				if int(za["zone_type"]) != CoreState.ZoneType.STREET or not (edge_a in za["rot_edges"]):
+			var pb: Dictionary = by_grid[nb_key]
+			var ea: String = String(sp[2])
+			var eb: String = String(sp[3])
+			var use_y: bool = bool(sp[4])
+			for ra: String in pa["raw_ids"]:
+				var za: Dictionary = raw[ra]
+				if int(za["zone_type"]) != CoreState.ZoneType.STREET or not (ea in za["rot_edges"]):
 					continue
-				for rid_b: String in placed_b["raw_ids"]:
-					var zb: Dictionary = raw_zones[rid_b]
-					if int(zb["zone_type"]) != CoreState.ZoneType.STREET or not (edge_b in zb["rot_edges"]):
-						continue
-					if _rects_overlap_on_axis(za["world_bbox"], zb["world_bbox"], axis):
-						_uf_union(uf_parent, rid_a, rid_b)
-
-			for op_a: Dictionary in placed_a["edge_openings"]:
-				if String(op_a["edge"]) != edge_a:
+				for rb: String in pb["raw_ids"]:
+					var zb: Dictionary = raw[rb]
+					if int(zb["zone_type"]) == CoreState.ZoneType.STREET and (eb in zb["rot_edges"]) and _overlap(za["bbox"], zb["bbox"], use_y):
+						_uf_union(uf, ra, rb)
+			for oa: Dictionary in pa["openings"]:
+				if String(oa["edge"]) != ea or int(raw[String(oa["raw_id"])]["zone_type"]) != CoreState.ZoneType.BUILDING:
 					continue
-				var rza: Dictionary = raw_zones.get(String(op_a["raw_id"]), {})
-				if rza.is_empty() or int(rza["zone_type"]) != CoreState.ZoneType.BUILDING:
-					continue
-				for op_b: Dictionary in placed_b["edge_openings"]:
-					if String(op_b["edge"]) != edge_b:
-						continue
-					var rzb: Dictionary = raw_zones.get(String(op_b["raw_id"]), {})
-					if rzb.is_empty() or int(rzb["zone_type"]) != CoreState.ZoneType.BUILDING:
-						continue
-					var pa: Vector2 = op_a["world_pos"]
-					var pb: Vector2 = op_b["world_pos"]
-					if pa.distance_to(pb) <= OPENING_ALIGN_EPS:
-						cross_building_links.append({
-							"raw_a": String(op_a["raw_id"]),
-							"raw_b": String(op_b["raw_id"]),
-							"dir": edge_a,
-						})
+				for ob: Dictionary in pb["openings"]:
+					if String(ob["edge"]) == eb and int(raw[String(ob["raw_id"])]["zone_type"]) == CoreState.ZoneType.BUILDING:
+						if (oa["pos"] as Vector2).distance_to(ob["pos"] as Vector2) <= OPEN_EPS:
+							cross_links.append({"a": oa["raw_id"], "b": ob["raw_id"], "dir": ea})
 
 
-static func _materialize_merged_zones(state: CoreState.GameState, raw_zones: Dictionary, uf_parent: Dictionary) -> void:
+static func _materialize_zones(state: CoreState.GameState, raw: Dictionary, uf: Dictionary) -> void:
 	var groups: Dictionary = {}
-	for raw_id_v: Variant in raw_zones.keys():
-		var rid: String = String(raw_id_v)
-		var root: String = _uf_find(uf_parent, rid)
+	for rid_v: Variant in raw.keys():
+		var rid: String = String(rid_v)
+		var root: String = _uf_find(uf, rid)
 		if not groups.has(root):
 			groups[root] = []
 		groups[root].append(rid)
 
-	for root_v: Variant in groups.keys():
-		var members: Array = groups[root_v]
+	for r_v: Variant in groups.keys():
+		var members: Array = groups[r_v]
 		members.sort()
-		var canon_id: String = String(members[0])
-		var first_raw: Dictionary = raw_zones[canon_id]
-		var zstate: CoreState.ZoneState = CoreState.ZoneState.new(canon_id, int(first_raw["zone_type"]))
-		var tile_set: Dictionary = {}
-		var union_bbox: Rect2 = first_raw["world_bbox"]
-		var total_mh: int = 0
-		var any_searchable: bool = false
-
+		var cid: String = String(members[0])
+		var zstate: CoreState.ZoneState = CoreState.ZoneState.new(cid, int(raw[cid]["zone_type"]))
+		var tset: Dictionary = {}
+		var box: Rect2 = raw[cid]["bbox"]
 		for m_v: Variant in members:
 			var rid: String = String(m_v)
-			var rz: Dictionary = raw_zones[rid]
-			state.zone_aliases[rid] = canon_id
-			var tid: String = String(rz["tile_id"])
-			tile_set[tid] = true
-			union_bbox = union_bbox.merge(rz["world_bbox"])
-			total_mh += int(rz["manhole_count"])
-			any_searchable = any_searchable or bool(rz["is_searchable"])
-
-		var tids: Array[String] = []
-		for t_v: Variant in tile_set.keys():
-			tids.append(String(t_v))
-		tids.sort()
-		zstate.tile_ids = tids
-		zstate.manhole_count = total_mh
-		zstate.is_searchable = any_searchable
-		zstate.world_bbox = union_bbox
-		zstate.world_center = union_bbox.get_center()
-		state.zones[canon_id] = zstate
+			var rz: Dictionary = raw[rid]
+			state.zone_aliases[rid] = cid
+			tset[String(rz["tile_id"])] = true
+			box = box.merge(rz["bbox"])
+			zstate.manhole_count += int(rz["manholes"])
+			zstate.is_searchable = zstate.is_searchable or bool(rz["searchable"])
+		for tk_v: Variant in tset.keys():
+			zstate.tile_ids.append(String(tk_v))
+		zstate.tile_ids.sort()
+		zstate.world_bbox = box
+		zstate.world_center = box.get_center()
+		state.zones[cid] = zstate
 
 
-static func _wire_internal_connections(state: CoreState.GameState, placed_list: Array[Dictionary], raw_zones: Dictionary) -> void:
-	for placed: Dictionary in placed_list:
-		var tile_id: String = String(placed["tile_id"])
-		var tile_def: Dictionary = placed["tile_def"]
-		for conn_v: Variant in tile_def.get("internal_connections", []):
-			var conn: Dictionary = conn_v
-			var raw_a: String = "%s:%s" % [tile_id, String(conn.get("from", ""))]
-			var raw_b: String = "%s:%s" % [tile_id, String(conn.get("to", ""))]
-			if not raw_zones.has(raw_a) or not raw_zones.has(raw_b):
+static func _wire_edges(state: CoreState.GameState, placed_list: Array[Dictionary], raw: Dictionary, cross_links: Array[Dictionary], mission_cfg: Dictionary) -> void:
+	for p: Dictionary in placed_list:
+		var tid: String = String(p["tile_id"])
+		for c_v: Variant in (p["def"] as Dictionary).get("internal_connections", []):
+			var c: Dictionary = c_v
+			var ra: String = "%s:%s" % [tid, String(c.get("from", ""))]
+			var rb: String = "%s:%s" % [tid, String(c.get("to", ""))]
+			if not raw.has(ra) or not raw.has(rb):
 				continue
-			var canon_a: String = state.resolve_zone_id(raw_a)
-			var canon_b: String = state.resolve_zone_id(raw_b)
-			if canon_a == canon_b:
-				continue
-			var ctype: String = String(conn.get("type", "street_adjacent"))
-			var ltype: int = CoreState.LinkType.INTERIOR_OPENING if ctype == "fixed_opening" else CoreState.LinkType.STREET_CROSSING
-			var dir_ab: String = _cardinal_dir_between(raw_zones[raw_a]["world_center"], raw_zones[raw_b]["world_center"])
-			_add_bidirectional_edge(state, canon_a, canon_b, dir_ab, ltype, "")
+			var ca: String = state.resolve_zone_id(ra)
+			var cb: String = state.resolve_zone_id(rb)
+			if ca != cb:
+				var lt: int = CoreState.LinkType.INTERIOR_OPENING if String(c.get("type", "")) == "fixed_opening" else CoreState.LinkType.STREET_CROSSING
+				_add_bi_edge(state, ca, cb, _dir_between(raw[ra]["center"], raw[rb]["center"]), lt, "", false)
 
+	for lk: Dictionary in cross_links:
+		var ca: String = state.resolve_zone_id(String(lk["a"]))
+		var cb: String = state.resolve_zone_id(String(lk["b"]))
+		if ca != cb:
+			_add_bi_edge(state, ca, cb, String(lk["dir"]), CoreState.LinkType.INTERIOR_OPENING, "", false)
 
-static func _wire_cross_building_links(state: CoreState.GameState, links: Array[Dictionary]) -> void:
-	for link: Dictionary in links:
-		var canon_a: String = state.resolve_zone_id(String(link["raw_a"]))
-		var canon_b: String = state.resolve_zone_id(String(link["raw_b"]))
-		if canon_a == canon_b:
-			continue
-		_add_bidirectional_edge(state, canon_a, canon_b, String(link["dir"]), CoreState.LinkType.INTERIOR_OPENING, "")
-
-
-static func _wire_mission_doors(state: CoreState.GameState, mission_cfg: Dictionary, raw_zones: Dictionary) -> void:
 	for d_v: Variant in mission_cfg.get("doors", []):
 		var d: Dictionary = d_v
-		var door_id: String = String(d.get("id", ""))
-		var base_tile: String = String(d.get("tile_id", ""))
-		var from_tile: String = String(d.get("from_tile_id", base_tile))
-		var to_tile: String = String(d.get("to_tile_id", base_tile))
-		var raw_a: String = "%s:%s" % [from_tile, String(d.get("from_zone", ""))]
-		var raw_b: String = "%s:%s" % [to_tile, String(d.get("to_zone", ""))]
-		if not raw_zones.has(raw_a) or not raw_zones.has(raw_b):
+		var bt: String = String(d.get("tile_id", ""))
+		var ra: String = "%s:%s" % [String(d.get("from_tile_id", bt)), String(d.get("from_zone", ""))]
+		var rb: String = "%s:%s" % [String(d.get("to_tile_id", bt)), String(d.get("to_zone", ""))]
+		if not raw.has(ra) or not raw.has(rb):
 			continue
-		var canon_a: String = state.resolve_zone_id(raw_a)
-		var canon_b: String = state.resolve_zone_id(raw_b)
-		var status: int = CoreState.DoorStatus.OPEN if String(d.get("state", "closed")) == "open" else CoreState.DoorStatus.LOCKED
-		var dstate: CoreState.DoorState = CoreState.DoorState.new(door_id, canon_a, canon_b, status)
-		dstate.color = String(d.get("color", "standard"))
-		dstate.unlock_condition = String(d.get("requires_objective", ""))
-		dstate.linked_door_id = String(d.get("linked_door_id", ""))
-		dstate.smashed_door = bool(d.get("smashed_door", false))
-		state.doors[door_id] = dstate
+		var ca: String = state.resolve_zone_id(ra)
+		var cb: String = state.resolve_zone_id(rb)
+		var did: String = String(d.get("id", ""))
+		var st: int = CoreState.DoorStatus.OPEN if String(d.get("state", "closed")) == "open" else CoreState.DoorStatus.LOCKED
+		var ds: CoreState.DoorState = CoreState.DoorState.new(did, ca, cb, st)
+		ds.color = String(d.get("color", "standard"))
+		ds.unlock_condition = String(d.get("requires_objective", ""))
+		ds.linked_door_id = String(d.get("linked_door_id", ""))
+		ds.smashed_door = bool(d.get("smashed_door", false))
+		state.doors[did] = ds
+		_add_bi_edge(state, ca, cb, _dir_between(raw[ra]["center"], raw[rb]["center"]), CoreState.LinkType.DOOR, did, true)
 
-		var dir_ab: String = _cardinal_dir_between(raw_zones[raw_a]["world_center"], raw_zones[raw_b]["world_center"])
-		_replace_or_add_bidirectional_edge(state, canon_a, canon_b, dir_ab, CoreState.LinkType.DOOR, door_id)
+	for zid_v: Variant in state.zones.keys():
+		(state.zones[String(zid_v)] as CoreState.ZoneState).edges.sort_custom(_cmp_edge)
 
 
-static func _compute_building_compartments(state: CoreState.GameState, mission_cfg: Dictionary) -> void:
-	var start_zones: Dictionary = {}
-	var p_start: Variant = mission_cfg.get("player_start", null)
-	if typeof(p_start) == TYPE_DICTIONARY and not (p_start as Dictionary).is_empty():
-		var ps: Dictionary = p_start
-		var raw_ps: String = "%s:%s" % [String(ps.get("tile_id", "")), String(ps.get("zone_id", ""))]
-		start_zones[state.resolve_zone_id(raw_ps)] = true
-	for ps_v: Variant in mission_cfg.get("player_starts", []):
-		var ps2: Dictionary = ps_v
-		var raw_ps2: String = "%s:%s" % [String(ps2.get("tile_id", "")), String(ps2.get("zone_id", ""))]
-		start_zones[state.resolve_zone_id(raw_ps2)] = true
+static func _build_compartments(state: CoreState.GameState, mission_cfg: Dictionary) -> void:
+	var starts: Dictionary = {}
+	var ps: Variant = mission_cfg.get("player_start", null)
+	if typeof(ps) == TYPE_DICTIONARY and not (ps as Dictionary).is_empty():
+		var psd: Dictionary = ps
+		starts[state.resolve_zone_id("%s:%s" % [String(psd.get("tile_id", "")), String(psd.get("zone_id", ""))])] = true
+	for ps2_v: Variant in mission_cfg.get("player_starts", []):
+		var psd2: Dictionary = ps2_v
+		starts[state.resolve_zone_id("%s:%s" % [String(psd2.get("tile_id", "")), String(psd2.get("zone_id", ""))])] = true
 
-	var bldg_zids: Array[String] = []
+	var b_zids: Array[String] = []
 	for zid_v: Variant in state.zones.keys():
 		var zid: String = String(zid_v)
-		var z: CoreState.ZoneState = state.zones[zid]
-		if z.zone_type == CoreState.ZoneType.BUILDING:
-			bldg_zids.append(zid)
-	bldg_zids.sort()
+		if (state.zones[zid] as CoreState.ZoneState).zone_type == CoreState.ZoneType.BUILDING:
+			b_zids.append(zid)
+	b_zids.sort()
 
-	var visited: Dictionary = {}
-	for seed_zid: String in bldg_zids:
-		if visited.has(seed_zid):
+	var vis: Dictionary = {}
+	for seed_id: String in b_zids:
+		if vis.has(seed_id):
 			continue
-		var comp_zones: Array[String] = []
-		var queue: Array[String] = [seed_zid]
-		visited[seed_zid] = true
-		var has_start: bool = false
+		var comp_z: Array[String] = []
+		var q: Array[String] = [seed_id]
+		vis[seed_id] = true
+		var opened: bool = false
 		var head: int = 0
-		while head < queue.size():
-			var cur: String = queue[head]
+		while head < q.size():
+			var cur: String = q[head]
 			head += 1
-			comp_zones.append(cur)
-			if start_zones.has(cur):
-				has_start = true
-			var cz: CoreState.ZoneState = state.zones[cur]
-			for edge: CoreState.ZoneEdge in cz.edges:
-				if edge.link_type != CoreState.LinkType.INTERIOR_OPENING:
-					continue
-				var nb: String = edge.target_zone_id
-				if not visited.has(nb):
-					var nz: CoreState.ZoneState = state.zones.get(nb, null)
+			comp_z.append(cur)
+			if starts.has(cur):
+				opened = true
+			for e: CoreState.ZoneEdge in (state.zones[cur] as CoreState.ZoneState).edges:
+				if e.link_type == CoreState.LinkType.INTERIOR_OPENING and not vis.has(e.target_zone_id):
+					var nz: CoreState.ZoneState = state.zones.get(e.target_zone_id, null)
 					if nz != null and nz.zone_type == CoreState.ZoneType.BUILDING:
-						visited[nb] = true
-						queue.append(nb)
-
-		comp_zones.sort()
-		var bid: String = "bldg_%s" % comp_zones[0]
-		var comp: CoreState.BuildingCompartment = CoreState.BuildingCompartment.new(bid, has_start)
-		comp.zone_ids = comp_zones
-		state.buildings[bid] = comp
-		for z_id: String in comp_zones:
-			var zs: CoreState.ZoneState = state.zones[z_id]
-			zs.building_id = bid
+						vis[e.target_zone_id] = true
+						q.append(e.target_zone_id)
+		comp_z.sort()
+		var bid: String = "bldg_%s" % comp_z[0]
+		var bc: CoreState.BuildingCompartment = CoreState.BuildingCompartment.new(bid, opened)
+		bc.zone_ids = comp_z
+		state.buildings[bid] = bc
+		for z_id: String in comp_z:
+			(state.zones[z_id] as CoreState.ZoneState).building_id = bid
 
 
-static func _add_bidirectional_edge(state: CoreState.GameState, a: String, b: String, dir_ab: String, ltype: int, door_id: String) -> void:
-	_add_single_edge(state.zones[a], dir_ab, b, ltype, door_id)
-	_add_single_edge(state.zones[b], String(OPPOSITE_DIR[dir_ab]), a, ltype, door_id)
+static func _add_bi_edge(state: CoreState.GameState, a: String, b: String, dir_ab: String, lt: int, did: String, replace: bool) -> void:
+	var za: CoreState.ZoneState = state.zones[a]
+	var zb: CoreState.ZoneState = state.zones[b]
+	if replace:
+		za.edges = za.edges.filter(func(e: CoreState.ZoneEdge) -> bool: return e.target_zone_id != b)
+		zb.edges = zb.edges.filter(func(e: CoreState.ZoneEdge) -> bool: return e.target_zone_id != a)
+	_push_edge(za, dir_ab, b, lt, did)
+	_push_edge(zb, String(OPP_DIR[dir_ab]), a, lt, did)
 
 
-static func _replace_or_add_bidirectional_edge(state: CoreState.GameState, a: String, b: String, dir_ab: String, ltype: int, door_id: String) -> void:
-	_remove_edges_between(state.zones[a], b)
-	_remove_edges_between(state.zones[b], a)
-	_add_bidirectional_edge(state, a, b, dir_ab, ltype, door_id)
-
-
-static func _remove_edges_between(zone: CoreState.ZoneState, target_id: String) -> void:
-	for i: int in range(zone.edges.size() - 1, -1, -1):
-		if zone.edges[i].target_zone_id == target_id:
-			zone.edges.remove_at(i)
-
-
-static func _add_single_edge(zone: CoreState.ZoneState, dir: String, target_id: String, ltype: int, door_id: String) -> void:
-	for e: CoreState.ZoneEdge in zone.edges:
-		if e.target_zone_id == target_id and e.direction == dir and e.link_type == ltype and e.door_id == door_id:
+static func _push_edge(z: CoreState.ZoneState, dir: String, target: String, lt: int, did: String) -> void:
+	for e: CoreState.ZoneEdge in z.edges:
+		if e.target_zone_id == target and e.direction == dir and e.link_type == lt and e.door_id == did:
 			return
-	zone.edges.append(CoreState.ZoneEdge.new(dir, target_id, ltype, door_id))
+	z.edges.append(CoreState.ZoneEdge.new(dir, target, lt, did))
 
 
-static func _sort_all_zone_edges(state: CoreState.GameState) -> void:
-	for zid_v: Variant in state.zones.keys():
-		var z: CoreState.ZoneState = state.zones[String(zid_v)]
-		z.edges.sort_custom(_compare_edges)
-
-
-static func _compare_edges(a: CoreState.ZoneEdge, b: CoreState.ZoneEdge) -> bool:
+static func _cmp_edge(a: CoreState.ZoneEdge, b: CoreState.ZoneEdge) -> bool:
 	var oa: int = int(DIR_ORDER.get(a.direction, 99))
 	var ob: int = int(DIR_ORDER.get(b.direction, 99))
-	if oa != ob:
-		return oa < ob
-	return a.target_zone_id < b.target_zone_id
+	return oa < ob if oa != ob else a.target_zone_id < b.target_zone_id
 
+static func _min_pos(cur: int, cand: int) -> int:
+	return cur if cand < 0 else (cand if cur < 0 or cand < cur else cur)
 
-static func _rotate_dir(dir: String, rot_steps: int) -> String:
-	var idx: int = DIRS.find(dir)
-	if idx < 0:
-		return dir
-	return DIRS[(idx + rot_steps) % 4]
+static func _rot_dir(dir: String, rot: int) -> String:
+	var i: int = DIRS.find(dir)
+	return DIRS[(i + rot) % 4] if i >= 0 else dir
 
+static func _rot_pt(p: Vector2, rot: int) -> Vector2:
+	if rot == 1: return Vector2(1.0 - p.y, p.x)
+	if rot == 2: return Vector2(1.0 - p.x, 1.0 - p.y)
+	if rot == 3: return Vector2(p.y, 1.0 - p.x)
+	return p
 
-static func _rotate_point(p: Vector2, rot_steps: int) -> Vector2:
-	match rot_steps:
-		1:
-			return Vector2(1.0 - p.y, p.x)
-		2:
-			return Vector2(1.0 - p.x, 1.0 - p.y)
-		3:
-			return Vector2(p.y, 1.0 - p.x)
-		_:
-			return p
+static func _rot_bbox(arr: Array, rot: int, gx: int, gy: int) -> Rect2:
+	var p1: Vector2 = _rot_pt(Vector2(float(arr[0]), float(arr[1])), rot) + Vector2(gx, gy)
+	var p2: Vector2 = _rot_pt(Vector2(float(arr[2]), float(arr[3])), rot) + Vector2(gx, gy)
+	var lo: Vector2 = Vector2(minf(p1.x, p2.x), minf(p1.y, p2.y))
+	return Rect2(lo, Vector2(maxf(p1.x, p2.x), maxf(p1.y, p2.y)) - lo)
 
+static func _overlap(ra: Rect2, rb: Rect2, use_y: bool) -> bool:
+	return (minf(ra.end.y, rb.end.y) - maxf(ra.position.y, rb.position.y) > SEAM_EPS) if use_y else (minf(ra.end.x, rb.end.x) - maxf(ra.position.x, rb.position.x) > SEAM_EPS)
 
-static func _rotate_bbox(bbox_arr: Array, rot_steps: int, gx: int, gy: int) -> Rect2:
-	var p1: Vector2 = _rotate_point(Vector2(float(bbox_arr[0]), float(bbox_arr[1])), rot_steps) + Vector2(gx, gy)
-	var p2: Vector2 = _rotate_point(Vector2(float(bbox_arr[2]), float(bbox_arr[3])), rot_steps) + Vector2(gx, gy)
-	var min_p: Vector2 = Vector2(minf(p1.x, p2.x), minf(p1.y, p2.y))
-	var max_p: Vector2 = Vector2(maxf(p1.x, p2.x), maxf(p1.y, p2.y))
-	return Rect2(min_p, max_p - min_p)
+static func _dir_between(a: Vector2, b: Vector2) -> String:
+	var d: Vector2 = b - a
+	return ("E" if d.x >= 0.0 else "W") if absf(d.x) >= absf(d.y) else ("S" if d.y >= 0.0 else "N")
 
-
-static func _rects_overlap_on_axis(ra: Rect2, rb: Rect2, axis: String) -> bool:
-	if axis == "y":
-		return minf(ra.end.y, rb.end.y) - maxf(ra.position.y, rb.position.y) > SEAM_OVERLAP_EPS
-	return minf(ra.end.x, rb.end.x) - maxf(ra.position.x, rb.position.x) > SEAM_OVERLAP_EPS
-
-
-static func _cardinal_dir_between(a: Vector2, b: Vector2) -> String:
-	var delta: Vector2 = b - a
-	if absf(delta.x) >= absf(delta.y):
-		return "E" if delta.x >= 0.0 else "W"
-	return "S" if delta.y >= 0.0 else "N"
-
-
-static func _uf_find(parent: Dictionary, x: String) -> String:
+static func _uf_find(uf: Dictionary, x: String) -> String:
 	var r: String = x
-	while String(parent[r]) != r:
-		r = String(parent[r])
-	var cur: String = x
-	while String(parent[cur]) != r:
-		var nxt: String = String(parent[cur])
-		parent[cur] = r
-		cur = nxt
+	while String(uf[r]) != r:
+		r = String(uf[r])
+	while String(uf[x]) != r:
+		var nxt: String = String(uf[x])
+		uf[x] = r
+		x = nxt
 	return r
 
-
-static func _uf_union(parent: Dictionary, a: String, b: String) -> void:
-	var ra: String = _uf_find(parent, a)
-	var rb: String = _uf_find(parent, b)
+static func _uf_union(uf: Dictionary, a: String, b: String) -> void:
+	var ra: String = _uf_find(uf, a)
+	var rb: String = _uf_find(uf, b)
 	if ra != rb:
-		if ra < rb:
-			parent[rb] = ra
-		else:
-			parent[ra] = rb
+		uf[rb if ra < rb else ra] = ra if ra < rb else rb

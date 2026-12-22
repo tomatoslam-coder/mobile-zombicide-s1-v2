@@ -121,11 +121,13 @@ func test_m1_t03_building_compartments_and_interior_doors() -> bool:
 	assert_eq((split_state.buildings[c_left] as CoreState.BuildingCompartment).zone_ids.size(), 2, "M1-T03: left split has 2 rooms")
 	assert_eq((split_state.buildings[c_right] as CoreState.BuildingCompartment).zone_ids.size(), 2, "M1-T03: right split has 2 rooms")
 
-	# ADJ-05: M06 smashed door compartment still starts has_been_opened == false
+	# ADJ-05 & ADJ-17: M06 has two open smashed doors; 7B:room_1 is player_start (opened=true), 5D:room_1 has no player_start (opened=false)
 	var m06: Dictionary = loader.load_mission("06")
 	var s06: CoreState.GameState = Topology.build_board(m06, loader.tiles_by_id)
-	var smashed_room: CoreState.ZoneState = s06.zones[s06.resolve_zone_id("7B:room_1")]
-	assert_eq((s06.buildings[smashed_room.building_id] as CoreState.BuildingCompartment).has_been_opened, false, "M1-T03: M06 smashed door compartment starts unopened (ADJ-05)")
+	var m06_start_room: CoreState.ZoneState = s06.zones[s06.resolve_zone_id("7B:room_1")]
+	assert_eq((s06.buildings[m06_start_room.building_id] as CoreState.BuildingCompartment).has_been_opened, true, "M1-T03: M06 7B player_start smashed door starts opened (ADJ-17)")
+	var m06_smashed_room: CoreState.ZoneState = s06.zones[s06.resolve_zone_id("5D:room_1")]
+	assert_eq((s06.buildings[m06_smashed_room.building_id] as CoreState.BuildingCompartment).has_been_opened, false, "M1-T03: M06 5D smashed door compartment starts unopened (ADJ-05)")
 	return true
 
 

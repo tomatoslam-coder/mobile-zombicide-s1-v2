@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "schema_version": "2.1",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.27 (Mission 07: Grindhouse)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)",
+    "v2_fixes": [
+      "Added linked_door_id pairs (door_07_01 <-> door_07_02, door_07_03 <-> door_07_04) for dual_door_opening.",
+      "Added special_rules.reveal_spawn_still_triggers_on_open: true per P.27 Zombie occupation rule."
+    ]
+  },
+  "mission_id": "07",
+  "name": "Grindhouse",
+  "difficulty": "easy",
+  "duration_minutes": 45,
+  "min_survivors": 6,
+  "layout": [
+    {
+      "tile_id": "3C",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "2C",
+      "grid_pos": [
+        1,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "2B",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 270
+    },
+    {
+      "tile_id": "4C",
+      "grid_pos": [
+        1,
+        1
+      ],
+      "rotation_deg": 90
+    }
+  ],
+  "player_start": {
+    "tile_id": "2C",
+    "zone_id": "street_se"
+  },
+  "spawn_zones": [
+    {
+      "id": "spawn_1",
+      "tile_id": "3C",
+      "zone_id": "room_1",
+      "color": "red",
+      "active": true,
+      "active_even_if_locked": true
+    },
+    {
+      "id": "spawn_2",
+      "tile_id": "4C",
+      "zone_id": "room_2",
+      "color": "red",
+      "active": true,
+      "active_even_if_locked": true
+    }
+  ],
+  "permanent_noise_zones": [
+    {
+      "tile_id": "3C",
+      "zone_id": "street_se",
+      "noise_tokens": 7,
+      "is_zombie_exit": true
+    },
+    {
+      "tile_id": "2C",
+      "zone_id": "street_ne",
+      "noise_tokens": 7,
+      "is_zombie_exit": true
+    }
+  ],
+  "initial_zombies": [
+    {
+      "tile_id": "3C",
+      "zone_id": "room_1",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "3C",
+      "zone_id": "room_2",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "3C",
+      "zone_id": "room_3",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2C",
+      "zone_id": "room_1",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2C",
+      "zone_id": "room_2",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2C",
+      "zone_id": "room_3",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2C",
+      "zone_id": "room_4",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2B",
+      "zone_id": "room_1",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2B",
+      "zone_id": "room_2",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2B",
+      "zone_id": "room_3",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "2B",
+      "zone_id": "room_4",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "4C",
+      "zone_id": "room_1",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "4C",
+      "zone_id": "room_2",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "4C",
+      "zone_id": "room_3",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "4C",
+      "zone_id": "room_4",
+      "zombie_type": "walker",
+      "count": 1
+    }
+  ],
+  "doors": [
+    {
+      "tile_id": "3C",
+      "from_zone": "room_3",
+      "to_zone": "street_e",
+      "building_id": "3C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_07_01",
+      "linked_door_id": "door_07_02"
+    },
+    {
+      "tile_id": "2C",
+      "from_zone": "room_2",
+      "to_zone": "street_n",
+      "building_id": "2C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_07_02",
+      "linked_door_id": "door_07_01"
+    },
+    {
+      "tile_id": "2B",
+      "from_zone": "street_n",
+      "to_zone": "room_2",
+      "building_id": "2B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_07_03",
+      "linked_door_id": "door_07_04"
+    },
+    {
+      "tile_id": "4C",
+      "from_zone": "street_w",
+      "to_zone": "room_1",
+      "building_id": "4C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_07_04",
+      "linked_door_id": "door_07_03"
+    }
+  ],
+  "vehicles": [],
+  "objectives": [
+    {
+      "id": "obj_1",
+      "tile_id": "3C",
+      "zone_id": "room_3",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": false
+    },
+    {
+      "id": "obj_2",
+      "tile_id": "2C",
+      "zone_id": "street_nw",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": false
+    },
+    {
+      "id": "obj_3",
+      "tile_id": "4C",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": false
+    }
+  ],
+  "win_conditions": [
+    {
+      "type": "neutralize_all_spawn_zones",
+      "action_cost": 1,
+      "require_no_zombies": true
+    }
+  ],
+  "lose_conditions": [
+    {
+      "type": "zombies_escaped",
+      "threshold": 4
+    }
+  ],
+  "special_rules": {
+    "objective_xp": 5,
+    "dual_door_opening": true,
+    "one_walker_per_building_zone_start": true,
+    "zombie_exit_loss_count": 4,
+    "neutralize_spawn_action_cost": 1,
+    "allow_driving": false,
+    "reveal_spawn_still_triggers_on_open": true
+  }
+}

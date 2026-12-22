@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "S1 core survivor ID cards (survivor side only, no Zombivor/2E)",
+    "total_survivors": 6
+  },
+  "defaults": {
+    "max_wounds": 2,
+    "max_slots": 5,
+    "hand_slots": 2,
+    "bag_slots": 3
+  },
+  "survivors": [
+    {
+      "id": "wanda",
+      "name": "Wanda",
+      "role": "Waitress",
+      "starting_equipment": [],
+      "skills": {
+        "blue": ["2_zones_per_move_action"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_to_dice_roll_melee", "slippery"],
+        "red": ["plus_1_die_combat", "plus_1_free_move_action", "plus_1_zone_per_move"]
+      }
+    },
+    {
+      "id": "amy",
+      "name": "Amy",
+      "role": "Goth",
+      "starting_equipment": [],
+      "skills": {
+        "blue": ["plus_1_free_move_action"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_free_combat_action", "plus_1_free_move_action"],
+        "red": ["plus_1_die_combat", "plus_1_to_dice_roll_combat", "medic"]
+      }
+    },
+    {
+      "id": "doug",
+      "name": "Doug",
+      "role": "Office Guy",
+      "starting_equipment": [],
+      "skills": {
+        "blue": ["matching_set"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_die_ranged", "plus_1_free_combat_action"],
+        "red": ["plus_1_to_dice_roll_combat", "ambidextrous", "slippery"]
+      }
+    },
+    {
+      "id": "josh",
+      "name": "Josh",
+      "role": "Street Thug",
+      "starting_equipment": [],
+      "skills": {
+        "blue": ["slippery"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_die_melee", "1_reroll_per_turn"],
+        "red": ["plus_1_free_move_action", "plus_1_to_dice_roll_combat", "lucky"]
+      }
+    },
+    {
+      "id": "ned",
+      "name": "Ned",
+      "role": "Crazy Ned",
+      "starting_equipment": [],
+      "skills": {
+        "blue": ["plus_1_free_search_action"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_die_ranged", "plus_1_free_combat_action"],
+        "red": ["plus_1_die_combat", "plus_1_to_dice_roll_combat", "tough"]
+      }
+    },
+    {
+      "id": "phil",
+      "name": "Phil",
+      "role": "Cop",
+      "starting_equipment": ["pistol"],
+      "skills": {
+        "blue": ["starts_with_a_pistol"],
+        "yellow": ["plus_1_action"],
+        "orange": ["plus_1_free_search_action", "plus_1_to_dice_roll_ranged"],
+        "red": ["plus_1_die_ranged", "born_leader", "sniper"]
+      }
+    }
+  ]
+}

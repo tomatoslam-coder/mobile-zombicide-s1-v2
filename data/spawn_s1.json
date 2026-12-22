@@ -1,0 +1,1149 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "Cross-checked S1 physical cards & official app screenshots (1.jpg-42.jpg)",
+    "total_cards": 42,
+    "breakdown": {
+      "standard": 36,
+      "extra_activation": 4,
+      "manhole": 2
+    }
+  },
+  "cards": [
+    {
+      "id": 1,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 2,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 6
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 3,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 4,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 5,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 6,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 7,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 8,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 9,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 10,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 11,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 12,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 13,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 14,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 6
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 15,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 16,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 17,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 18,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 19,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 20,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 21,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 22,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 23,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 24,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        }
+      }
+    },
+    {
+      "id": 25,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 3
+        }
+      }
+    },
+    {
+      "id": 26,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 27,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 28,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "abomination",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 29,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 4
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 6
+        }
+      }
+    },
+    {
+      "id": 30,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 6
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "abomination",
+          "count": 1
+        }
+      }
+    },
+    {
+      "id": 31,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 8
+        }
+      }
+    },
+    {
+      "id": 32,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 33,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        }
+      }
+    },
+    {
+      "id": 34,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 7
+        }
+      }
+    },
+    {
+      "id": 35,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": 36,
+      "category": "standard",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "abomination",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 3
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 5
+        }
+      }
+    },
+    {
+      "id": 37,
+      "category": "extra_activation_walkers",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        },
+        "orange": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        },
+        "red": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        }
+      }
+    },
+    {
+      "id": 38,
+      "category": "extra_activation_walkers",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        },
+        "orange": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        },
+        "red": {
+          "type": "extra_activation",
+          "zombie_type": "walker",
+          "count": 0
+        }
+      }
+    },
+    {
+      "id": 39,
+      "category": "extra_activation_fatties",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "extra_activation",
+          "zombie_type": "fatty",
+          "count": 0
+        },
+        "orange": {
+          "type": "extra_activation",
+          "zombie_type": "fatty",
+          "count": 0
+        },
+        "red": {
+          "type": "extra_activation",
+          "zombie_type": "fatty",
+          "count": 0
+        }
+      }
+    },
+    {
+      "id": 40,
+      "category": "extra_activation_runners",
+      "spawn_condition": null,
+      "levels": {
+        "blue": {
+          "type": "none",
+          "zombie_type": null,
+          "count": 0
+        },
+        "yellow": {
+          "type": "extra_activation",
+          "zombie_type": "runner",
+          "count": 0
+        },
+        "orange": {
+          "type": "extra_activation",
+          "zombie_type": "runner",
+          "count": 0
+        },
+        "red": {
+          "type": "extra_activation",
+          "zombie_type": "runner",
+          "count": 0
+        }
+      }
+    },
+    {
+      "id": 41,
+      "category": "manhole",
+      "spawn_condition": "manhole",
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 2
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        }
+      }
+    },
+    {
+      "id": 42,
+      "category": "manhole",
+      "spawn_condition": "manhole",
+      "levels": {
+        "blue": {
+          "type": "spawn",
+          "zombie_type": "walker",
+          "count": 1
+        },
+        "yellow": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 1
+        },
+        "orange": {
+          "type": "spawn",
+          "zombie_type": "runner",
+          "count": 2
+        },
+        "red": {
+          "type": "spawn",
+          "zombie_type": "fatty",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

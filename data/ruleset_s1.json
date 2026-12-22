@@ -1,0 +1,363 @@
+{
+  "ruleset_id": "zombicide_s1_v2",
+  "danger_levels": {
+    "spawn_level_source": "highest_in_game_survivor",
+    "spawn_level_drops_on_highest_death": true,
+    "free_actions_count_toward_ap": false,
+    "tiers": {
+      "blue": {
+        "min_xp": 0,
+        "ap": 3,
+        "skill_options": 0,
+        "skill_picks": 0
+      },
+      "yellow": {
+        "min_xp": 7,
+        "ap": 4,
+        "skill_options": 0,
+        "skill_picks": 0
+      },
+      "orange": {
+        "min_xp": 19,
+        "ap": 4,
+        "skill_options": 2,
+        "skill_picks": 1
+      },
+      "red": {
+        "min_xp": 43,
+        "ap": 4,
+        "skill_options": 3,
+        "skill_picks": 1
+      }
+    },
+    "in_game_statuses": [
+      "ALIVE",
+      "EXITED_BOARD"
+    ]
+  },
+  "inventory": {
+    "max_slots": 5,
+    "hand_slots": 2,
+    "backpack_slots": 3,
+    "max_wounds": 2,
+    "wounds_occupy_slots": true,
+    "wound_discardable": false,
+    "wound_tradeable": false,
+    "weapons_require_hand_slot": true,
+    "passive_items_active_in_backpack": true,
+    "free_discard_anytime": true,
+    "reorganize_and_trade_ap_cost": 1,
+    "trade_partners_per_action": 1,
+    "trade_requires_same_zone": true,
+    "trade_partner_free_reorganize": true,
+    "zombie_attack_snatches_equipment": true,
+    "friendly_fire_snatches_equipment": false
+  },
+  "movement": {
+    "ap_cost": 1,
+    "zones_per_action": 1,
+    "allow_diagonal": false,
+    "pass_through_walls": false,
+    "pass_through_closed_doors": false,
+    "building_entry_exit_requires_open_door": true,
+    "extra_ap_per_zombie_on_leave": 1,
+    "stop_on_entering_zombie_zone": true,
+    "car": {
+      "drive_ap_cost": 1,
+      "min_zones_per_drive": 1,
+      "max_zones_per_drive": 2,
+      "allowed_zone_types": [
+        "street"
+      ],
+      "can_enter_building": false,
+      "extra_ap_per_zombie_on_leave": 0,
+      "requires_driver_seat": true,
+      "requires_mission_permission": true,
+      "enter_requires_no_zombies": true,
+      "enter_requires_empty_seat": true,
+      "exit_restrictions": [],
+      "change_seat_ap_cost": 1
+    }
+  },
+  "search": {
+    "ap_cost": 1,
+    "allowed_zone_types": [
+      "building"
+    ],
+    "requires_no_zombies": true,
+    "max_per_survivor_per_turn": 1,
+    "free_action_counts_toward_limit": true,
+    "cards_drawn": 1,
+    "free_reorganize_after": true,
+    "allow_trade_after": false,
+    "reshuffle_discard_when_empty": true,
+    "reshuffle_excluded_cards": [
+      "wounded",
+      "pan",
+      "molotov",
+      "evil_twins",
+      "ma_shotgun"
+    ]
+  },
+  "search_car": {
+    "ap_cost": 1,
+    "requires_no_zombies": true,
+    "pimpmobile": {
+      "max_searches_per_game": 1,
+      "reward_mode": "random_one",
+      "reward_pool": [
+        "ma_shotgun",
+        "evil_twins"
+      ]
+    },
+    "police_car": {
+      "repeatable_until_weapon": true,
+      "discard_non_weapon_draws": true,
+      "interrupt_cards": [
+        "aaahh"
+      ],
+      "on_interrupt_spawn_type": "walker",
+      "on_interrupt_spawn_count": 1
+    }
+  },
+  "open_door": {
+    "ap_cost": 1,
+    "required_equipped_weapon_tags": [
+      "melee",
+      "can_open_door"
+    ],
+    "noisy_weapon_adds_noise_tokens": 1,
+    "first_open_spawns_connected_rooms": true,
+    "zombie_cards_per_connected_room": 1,
+    "immediate_effect_cards_skip_room_spawn": [
+      "extra_activation",
+      "manhole"
+    ]
+  },
+  "zombies": {
+    "walker": {
+      "actions": 1,
+      "min_damage": 1,
+      "xp": 1,
+      "miniature_limit": 40,
+      "can_split": true,
+      "spawn_escort_type": null,
+      "spawn_escort_count": 0
+    },
+    "fatty": {
+      "actions": 1,
+      "min_damage": 2,
+      "xp": 1,
+      "miniature_limit": 8,
+      "can_split": true,
+      "spawn_escort_type": "walker",
+      "spawn_escort_count": 2,
+      "split_fill_adds_escort": false
+    },
+    "abomination": {
+      "actions": 1,
+      "min_damage": 3,
+      "xp": 5,
+      "miniature_limit": 1,
+      "max_on_board": 1,
+      "can_split": false,
+      "killable_by_tags": [
+        "damage_3_plus",
+        "molotov"
+      ],
+      "spawn_escort_type": null,
+      "spawn_escort_count": 0,
+      "on_duplicate_spawn": "extra_activation_same_type"
+    },
+    "runner": {
+      "actions": 2,
+      "min_damage": 1,
+      "xp": 1,
+      "miniature_limit": 16,
+      "can_split": true,
+      "spawn_escort_type": null,
+      "spawn_escort_count": 0
+    }
+  },
+  "zombie_phase": {
+    "phase_order": [
+      "activation",
+      "spawn"
+    ],
+    "clear_all_noise_in_end_phase": true,
+    "activation": {
+      "step_order": [
+        "attack",
+        "move"
+      ],
+      "attack_and_move_mutually_exclusive": true,
+      "runner_second_action_after_all_first": true
+    },
+    "attack": {
+      "requires_same_zone": true,
+      "auto_hit": true,
+      "requires_dice_roll": false,
+      "wounds_per_attack": 1,
+      "target_allocation": "players_choice",
+      "overkill_consumes_action": true
+    },
+    "move": {
+      "target_priority": [
+        "visible_survivors_noisiest",
+        "noisiest_zone",
+        "shortest_path_ignoring_closed_doors"
+      ],
+      "survivor_noise_value": 1,
+      "blocked_by_closed_doors": true
+    },
+    "splitting": {
+      "trigger_conditions": [
+        "equal_shortest_paths",
+        "equal_noise_targets"
+      ],
+      "even_split": true,
+      "odd_split_adds_zombies_to_equalize": true,
+      "fatty_split_fill_adds_escort": false,
+      "non_splitting_types": [
+        "abomination"
+      ],
+      "non_splitting_direction_choice": "system_tie_breaker",
+      "on_miniature_shortage": "extra_activation_same_type",
+      "tie_breaker_order": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ]
+    },
+    "spawn": {
+      "order": "clockwise",
+      "cards_per_spawn_zone": 1,
+      "level_source": "highest_in_game_survivor"
+    },
+    "miniature_exhaustion": {
+      "place_remaining_first": true,
+      "trigger_extra_activation_same_type": true,
+      "dual_exhaustion_order": [
+        "walker",
+        "fatty"
+      ]
+    },
+    "manhole": {
+      "skip_spawn_zone": true,
+      "spawn_on_manholes_in_survivor_tiles_only": true,
+      "fatty_spawns_escorts": true,
+      "per_manhole_count": true
+    },
+    "extra_activation": {
+      "skip_spawn_zone": true,
+      "active_danger_levels": [
+        "yellow",
+        "orange",
+        "red"
+      ],
+      "inactive_danger_levels": [
+        "blue"
+      ],
+      "target_scope": "all_on_board_same_type"
+    }
+  },
+  "combat": {
+    "general": {
+      "hit_condition": "roll_gte_accuracy",
+      "overflow_damage_transfers": false,
+      "noisy_attack_adds_noise_tokens": 1,
+      "noise_scales_with_dice_or_hits": false
+    },
+    "melee": {
+      "ap_cost": 1,
+      "max_range": 0,
+      "target_allocation": "players_choice",
+      "friendly_fire": false
+    },
+    "ranged": {
+      "ap_cost": 1,
+      "min_max_range": 1,
+      "requires_line_of_sight": true,
+      "ignores_intermediate_zones": true,
+      "shooter_excluded_from_friendly_fire": true,
+      "targeting_priority": [
+        "other_survivors",
+        "walker",
+        "fatty_or_abomination",
+        "runner"
+      ],
+      "friendly_fire_damage_equals_wounds": true
+    },
+    "dual_wield": {
+      "ap_cost": 1,
+      "requires_identical_weapons": true,
+      "required_weapon_tags": [
+        "dual"
+      ],
+      "requires_both_hands": true,
+      "must_target_same_zone": true,
+      "dice_combine_mode": "sum",
+      "max_noise_tokens": 1
+    },
+    "reload": {
+      "same_turn_repeat_ap_cost": 1,
+      "auto_reload_in_end_phase": true,
+      "dual_reload_both_in_one_action": true
+    },
+    "combine": {
+      "ap_cost": 0,
+      "result_slots": 1,
+      "immediate_equip_allowed": true,
+      "recipes": {
+        "sniper_rifle": {
+          "ingredients": [
+            "rifle",
+            "scope"
+          ],
+          "tags": [
+            "free_target_selection"
+          ]
+        },
+        "molotov": {
+          "ingredients": [
+            "glass_bottle",
+            "gasoline"
+          ],
+          "tags": [
+            "eliminate_all_in_zone",
+            "friendly_fire",
+            "kills_abomination",
+            "discard_after_use"
+          ],
+          "unconditional_instant_kill": true
+        }
+      }
+    },
+    "car_ram": {
+      "affected_zones": [
+        "start_zone",
+        "traversed_zones",
+        "end_zone"
+      ],
+      "dice_per_actor": 1,
+      "exclude_passengers": true,
+      "accuracy": 4,
+      "damage": 1,
+      "immune_types": [
+        "fatty",
+        "abomination"
+      ],
+      "targeting_priority": [
+        "other_survivors",
+        "walker",
+        "fatty_or_abomination",
+        "runner"
+      ],
+      "xp_recipient": "driver",
+      "passengers_can_attack": true,
+      "provides_defense": false
+    }
+  },
+  "spec_ref": "SPEC_LOCK.md v1.0 FINAL (ADJ-01..ADJ-34)"
+}

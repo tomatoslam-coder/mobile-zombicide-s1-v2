@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.21 (Mission 01: City Blocks)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)"
+  },
+  "mission_id": "01",
+  "name": "City Blocks",
+  "difficulty": "hard",
+  "duration_minutes": 150,
+  "min_survivors": 4,
+  "layout": [
+    {
+      "tile_id": "2C",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "1C",
+      "grid_pos": [
+        1,
+        0
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "tile_id": "4B",
+      "grid_pos": [
+        2,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "5C",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "7B",
+      "grid_pos": [
+        1,
+        1
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "5D",
+      "grid_pos": [
+        2,
+        1
+      ],
+      "rotation_deg": 270
+    },
+    {
+      "tile_id": "6B",
+      "grid_pos": [
+        0,
+        2
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "5E",
+      "grid_pos": [
+        1,
+        2
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "1B",
+      "grid_pos": [
+        2,
+        2
+      ],
+      "rotation_deg": 270
+    }
+  ],
+  "player_start": {
+    "tile_id": "7B",
+    "zone_id": "room_1"
+  },
+  "exit_zone": {
+    "tile_id": "6B",
+    "zone_id": "street_se"
+  },
+  "spawn_zones": [
+    {
+      "id": "spawn_1",
+      "tile_id": "1C",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_2",
+      "tile_id": "5D",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_3",
+      "tile_id": "5C",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_4",
+      "tile_id": "5E",
+      "zone_id": "street_ne",
+      "color": "red",
+      "active": true
+    }
+  ],
+  "initial_zombies": [],
+  "doors": [
+    {
+      "tile_id": "2C",
+      "from_zone": "room_2",
+      "to_zone": "street_n",
+      "building_id": "2C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_01"
+    },
+    {
+      "tile_id": "1C",
+      "from_zone": "street_e",
+      "to_zone": "room_1",
+      "building_id": "1C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_02"
+    },
+    {
+      "tile_id": "4B",
+      "from_zone": "room_4",
+      "to_zone": "street_e",
+      "building_id": "4B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_03"
+    },
+    {
+      "tile_id": "5C",
+      "from_zone": "room_1",
+      "to_zone": "street_e",
+      "building_id": "5C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_04"
+    },
+    {
+      "tile_id": "7B",
+      "from_zone": "street_n",
+      "to_zone": "room_1",
+      "building_id": "7B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_05"
+    },
+    {
+      "tile_id": "7B",
+      "from_zone": "room_1",
+      "to_zone": "street_s",
+      "building_id": "7B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_06"
+    },
+    {
+      "tile_id": "5D",
+      "from_zone": "street_e",
+      "to_zone": "room_1",
+      "building_id": "5D_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_07"
+    },
+    {
+      "tile_id": "6B",
+      "from_zone": "street_w",
+      "to_zone": "room_2",
+      "building_id": "6B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_08"
+    },
+    {
+      "tile_id": "5E",
+      "from_zone": "room_1",
+      "to_zone": "street_n",
+      "building_id": "5E_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_09"
+    },
+    {
+      "tile_id": "1B",
+      "from_zone": "street_n",
+      "to_zone": "room_1",
+      "building_id": "1B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_01_10"
+    }
+  ],
+  "vehicles": [],
+  "objectives": [
+    {
+      "id": "obj_1",
+      "tile_id": "2C",
+      "zone_id": "room_3",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_2",
+      "tile_id": "1C",
+      "zone_id": "room_2",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_3",
+      "tile_id": "4B",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_4",
+      "tile_id": "5C",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_5",
+      "tile_id": "6B",
+      "zone_id": "room_2",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_6",
+      "tile_id": "1B",
+      "zone_id": "room_2",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    }
+  ],
+  "win_conditions": [
+    {
+      "type": "take_all_objectives"
+    },
+    {
+      "type": "collect_required_items",
+      "items": [
+        "canned_food",
+        "rice",
+        "water"
+      ]
+    },
+    {
+      "type": "escape_exit_zone",
+      "min_survivors": 1,
+      "carry_required_items": true
+    }
+  ],
+  "special_rules": {
+    "objective_xp": 5,
+    "allow_driving": false
+  }
+}

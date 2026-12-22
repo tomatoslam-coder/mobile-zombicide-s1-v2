@@ -1,0 +1,6259 @@
+{
+  "schema_version": "1.0.0",
+  "game": "Zombicide Season 1 (Core)",
+  "source_rulebook": "rulebook-zombicide-season-1.pdf",
+  "tile_count": 18,
+  "annotation_legend": {
+    "orange_box": "building room Zone (inside a building, each room is 1 Zone; searchable when empty of Zombies)",
+    "blue_box": "street Zone (area between pedestrian crossings and building walls; cars may only enter street Zones)",
+    "green_line": "fixed opening (interior doorway connecting two rooms, or tile-edge doorway opening)",
+    "purple_circle": "open manhole (sewer spawn point triggered by Manhole Zombie cards on tiles with >= 1 Survivor)"
+  },
+  "rulebook_rules_reference": {
+    "zone_definition_p5": {
+      "building_zone": "Inside a building, a Zone is a room.",
+      "street_zone": "On the street, a Zone is the area between two pedestrian crossings and the walls of buildings along the street. A single street Zone may extend across two or even four adjacent tiles when placed edge-to-edge."
+    },
+    "line_of_sight_p5": {
+      "street_to_street": "Straight lines parallel to board edges (orthogonal only, no diagonals), unlimited street Zones until hitting a wall or board edge.",
+      "inside_building": "Sees into all Zones sharing an opening with the Actor's current Zone; distance limited to 1 Zone.",
+      "street_and_building": "Unlimited straight-line street Zones + at most 1 Zone inside a building through an opening."
+    },
+    "movement_p6_p10": {
+      "orthogonal_only": true,
+      "streets": "No restriction moving between adjacent street Zones sharing an edge.",
+      "building_interior": "Requires a shared opening between rooms (ignoring miniature position/internal wall art).",
+      "building_to_street": "Must pass through an open door (locked doors block movement and LoS until opened).",
+      "cars_p11": "Street Zones only; cannot enter buildings."
+    },
+    "opening_buildings_p10": {
+      "first_door_spawn": "Opening the first locked door of a building triggers a Zombie card draw for every Zone connected by openings belonging to that building (even across multiple tiles)."
+    },
+    "manhole_spawn_p14": {
+      "trigger": "Manhole Zombie card",
+      "rule": "No Zombie spawns on the designated Spawn Zone. Instead, spawn the indicated number/type of Zombies in every manhole Zone on every tile containing at least one Survivor."
+    }
+  },
+  "tile_edge_merging_note": "When assembling a Mission map from tiles (rotating each tile by 0, 90, 180, or 270 deg), two adjacent street Zones sharing a tile border without a crosswalk between them merge into a single logical street Zone (Rulebook p.5). Building room Zones whose tile_edge_openings align with an adjacent tile's opening connect as part of the same building (Rulebook p.10). Mission-specific locked doors, starting areas, spawn zones, exits, objectives, and cars are defined per Mission JSON, not on the base tile JSON.",
+  "tiles": {
+    "1B": {
+      "tile_id": "1B",
+      "archetype": "L_street_NE_3room",
+      "image_file": "1B.jpg",
+      "annotated_file": "_annotated/1B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            150
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.3
+          ],
+          "center_norm": [
+            0.152,
+            0.15
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            350,
+            150
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.7,
+            0.3
+          ],
+          "center_norm": [
+            0.502,
+            0.15
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Intersection",
+          "bbox_px": [
+            350,
+            0,
+            500,
+            150
+          ],
+          "bbox_norm": [
+            0.7,
+            0.0,
+            1.0,
+            0.3
+          ],
+          "center_norm": [
+            0.85,
+            0.15
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            350,
+            150,
+            500,
+            350
+          ],
+          "bbox_norm": [
+            0.7,
+            0.3,
+            1.0,
+            0.7
+          ],
+          "center_norm": [
+            0.85,
+            0.5
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            350,
+            350,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.7,
+            0.7,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.85,
+            0.85
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Living Room",
+          "bbox_px": [
+            5,
+            158,
+            341,
+            323
+          ],
+          "bbox_norm": [
+            0.01,
+            0.316,
+            0.682,
+            0.646
+          ],
+          "center_norm": [
+            0.346,
+            0.48
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Kitchen",
+          "bbox_px": [
+            6,
+            326,
+            174,
+            496
+          ],
+          "bbox_norm": [
+            0.012,
+            0.652,
+            0.348,
+            0.992
+          ],
+          "center_norm": [
+            0.18,
+            0.822
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Bedroom",
+          "bbox_px": [
+            177,
+            327,
+            341,
+            497
+          ],
+          "bbox_norm": [
+            0.354,
+            0.654,
+            0.682,
+            0.994
+          ],
+          "center_norm": [
+            0.518,
+            0.824
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            148,
+            325
+          ],
+          "pos_norm": [
+            0.296,
+            0.65
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            276,
+            325
+          ],
+          "pos_norm": [
+            0.552,
+            0.65
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            176,
+            424
+          ],
+          "pos_norm": [
+            0.352,
+            0.848
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            3,
+            237
+          ],
+          "pos_norm": [
+            0.006,
+            0.474
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "W",
+          "pos_px": [
+            3,
+            412
+          ],
+          "pos_norm": [
+            0.006,
+            0.824
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            88,
+            498
+          ],
+          "pos_norm": [
+            0.176,
+            0.996
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            264,
+            498
+          ],
+          "pos_norm": [
+            0.528,
+            0.996
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_n",
+          "center_px": [
+            250,
+            46
+          ],
+          "center_norm": [
+            0.5,
+            0.092
+          ]
+        }
+      ]
+    },
+    "1C": {
+      "tile_id": "1C",
+      "archetype": "L_street_NE_3room",
+      "image_file": "1C.jpg",
+      "annotated_file": "_annotated/1C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            150
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.3
+          ],
+          "center_norm": [
+            0.152,
+            0.15
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            350,
+            150
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.7,
+            0.3
+          ],
+          "center_norm": [
+            0.502,
+            0.15
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Intersection",
+          "bbox_px": [
+            350,
+            0,
+            500,
+            150
+          ],
+          "bbox_norm": [
+            0.7,
+            0.0,
+            1.0,
+            0.3
+          ],
+          "center_norm": [
+            0.85,
+            0.15
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            350,
+            150,
+            500,
+            350
+          ],
+          "bbox_norm": [
+            0.7,
+            0.3,
+            1.0,
+            0.7
+          ],
+          "center_norm": [
+            0.85,
+            0.5
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            350,
+            350,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.7,
+            0.7,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.85,
+            0.85
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Living Room",
+          "bbox_px": [
+            5,
+            158,
+            341,
+            323
+          ],
+          "bbox_norm": [
+            0.01,
+            0.316,
+            0.682,
+            0.646
+          ],
+          "center_norm": [
+            0.346,
+            0.48
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Bedroom",
+          "bbox_px": [
+            6,
+            326,
+            174,
+            496
+          ],
+          "bbox_norm": [
+            0.012,
+            0.652,
+            0.348,
+            0.992
+          ],
+          "center_norm": [
+            0.18,
+            0.822
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Kitchen",
+          "bbox_px": [
+            177,
+            327,
+            341,
+            497
+          ],
+          "bbox_norm": [
+            0.354,
+            0.654,
+            0.682,
+            0.994
+          ],
+          "center_norm": [
+            0.518,
+            0.824
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            148,
+            324
+          ],
+          "pos_norm": [
+            0.296,
+            0.648
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            276,
+            324
+          ],
+          "pos_norm": [
+            0.552,
+            0.648
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            176,
+            424
+          ],
+          "pos_norm": [
+            0.352,
+            0.848
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            3,
+            237
+          ],
+          "pos_norm": [
+            0.006,
+            0.474
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "W",
+          "pos_px": [
+            3,
+            412
+          ],
+          "pos_norm": [
+            0.006,
+            0.824
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            88,
+            498
+          ],
+          "pos_norm": [
+            0.176,
+            0.996
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            262,
+            498
+          ],
+          "pos_norm": [
+            0.524,
+            0.996
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_n",
+          "center_px": [
+            250,
+            50
+          ],
+          "center_norm": [
+            0.5,
+            0.1
+          ]
+        }
+      ]
+    },
+    "2B": {
+      "tile_id": "2B",
+      "archetype": "L_street_NE_4room",
+      "image_file": "2B.jpg",
+      "annotated_file": "_annotated/2B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            154
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.308
+          ],
+          "center_norm": [
+            0.152,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            154
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.308
+          ],
+          "center_norm": [
+            0.5,
+            0.154
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            154
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.308
+          ],
+          "center_norm": [
+            0.848,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            154,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.308,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Living Room",
+          "bbox_px": [
+            13,
+            161,
+            176,
+            319
+          ],
+          "bbox_norm": [
+            0.026,
+            0.322,
+            0.352,
+            0.638
+          ],
+          "center_norm": [
+            0.188,
+            0.48
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Bedroom",
+          "bbox_px": [
+            179,
+            161,
+            337,
+            319
+          ],
+          "bbox_norm": [
+            0.358,
+            0.322,
+            0.674,
+            0.638
+          ],
+          "center_norm": [
+            0.516,
+            0.48
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Bathroom",
+          "bbox_px": [
+            13,
+            322,
+            176,
+            485
+          ],
+          "bbox_norm": [
+            0.026,
+            0.644,
+            0.352,
+            0.97
+          ],
+          "center_norm": [
+            0.188,
+            0.808
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Study Room",
+          "bbox_px": [
+            179,
+            322,
+            337,
+            485
+          ],
+          "bbox_norm": [
+            0.358,
+            0.644,
+            0.674,
+            0.97
+          ],
+          "center_norm": [
+            0.516,
+            0.808
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            178,
+            190
+          ],
+          "pos_norm": [
+            0.356,
+            0.38
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            94,
+            322
+          ],
+          "pos_norm": [
+            0.188,
+            0.644
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            262,
+            322
+          ],
+          "pos_norm": [
+            0.524,
+            0.644
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            178,
+            351
+          ],
+          "pos_norm": [
+            0.356,
+            0.702
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            6,
+            238
+          ],
+          "pos_norm": [
+            0.012,
+            0.476
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            7,
+            406
+          ],
+          "pos_norm": [
+            0.014,
+            0.812
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            496
+          ],
+          "pos_norm": [
+            0.188,
+            0.992
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            442,
+            250
+          ],
+          "center_norm": [
+            0.884,
+            0.5
+          ]
+        }
+      ]
+    },
+    "2C": {
+      "tile_id": "2C",
+      "archetype": "L_street_NE_4room",
+      "image_file": "2C.jpg",
+      "annotated_file": "_annotated/2C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            154
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.308
+          ],
+          "center_norm": [
+            0.152,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            154
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.308
+          ],
+          "center_norm": [
+            0.5,
+            0.154
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            154
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.308
+          ],
+          "center_norm": [
+            0.848,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            154,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.308,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Living Room",
+          "bbox_px": [
+            13,
+            161,
+            176,
+            319
+          ],
+          "bbox_norm": [
+            0.026,
+            0.322,
+            0.352,
+            0.638
+          ],
+          "center_norm": [
+            0.188,
+            0.48
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Bedroom",
+          "bbox_px": [
+            179,
+            161,
+            337,
+            319
+          ],
+          "bbox_norm": [
+            0.358,
+            0.322,
+            0.674,
+            0.638
+          ],
+          "center_norm": [
+            0.516,
+            0.48
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Bathroom",
+          "bbox_px": [
+            13,
+            322,
+            176,
+            485
+          ],
+          "bbox_norm": [
+            0.026,
+            0.644,
+            0.352,
+            0.97
+          ],
+          "center_norm": [
+            0.188,
+            0.808
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Study Room",
+          "bbox_px": [
+            179,
+            322,
+            337,
+            485
+          ],
+          "bbox_norm": [
+            0.358,
+            0.644,
+            0.674,
+            0.97
+          ],
+          "center_norm": [
+            0.516,
+            0.808
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            178,
+            190
+          ],
+          "pos_norm": [
+            0.356,
+            0.38
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            94,
+            322
+          ],
+          "pos_norm": [
+            0.188,
+            0.644
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            262,
+            322
+          ],
+          "pos_norm": [
+            0.524,
+            0.644
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            178,
+            351
+          ],
+          "pos_norm": [
+            0.356,
+            0.702
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            6,
+            238
+          ],
+          "pos_norm": [
+            0.012,
+            0.476
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            7,
+            406
+          ],
+          "pos_norm": [
+            0.014,
+            0.812
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            492
+          ],
+          "pos_norm": [
+            0.188,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_n",
+          "center_px": [
+            250,
+            58
+          ],
+          "center_norm": [
+            0.5,
+            0.116
+          ]
+        }
+      ]
+    },
+    "3B": {
+      "tile_id": "3B",
+      "archetype": "straight_street_E_garage",
+      "image_file": "3B.jpg",
+      "annotated_file": "_annotated/3B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            155
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.31
+          ],
+          "center_norm": [
+            0.848,
+            0.156
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Middle-Right Street",
+          "bbox_px": [
+            348,
+            155,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.31,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.5
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Restroom",
+          "bbox_px": [
+            13,
+            13,
+            135,
+            229
+          ],
+          "bbox_norm": [
+            0.026,
+            0.026,
+            0.27,
+            0.458
+          ],
+          "center_norm": [
+            0.148,
+            0.242
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Reception",
+          "bbox_px": [
+            139,
+            13,
+            338,
+            172
+          ],
+          "bbox_norm": [
+            0.278,
+            0.026,
+            0.676,
+            0.344
+          ],
+          "center_norm": [
+            0.476,
+            0.184
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Garage (L-shaped)",
+          "bbox_px": [
+            13,
+            175,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.026,
+            0.35,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.352,
+            0.66
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            136,
+            50
+          ],
+          "pos_norm": [
+            0.272,
+            0.1
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            32,
+            230
+          ],
+          "pos_norm": [
+            0.064,
+            0.46
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            176,
+            174
+          ],
+          "pos_norm": [
+            0.352,
+            0.348
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            92,
+            8
+          ],
+          "pos_norm": [
+            0.184,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            7,
+            130
+          ],
+          "pos_norm": [
+            0.014,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            260,
+            8
+          ],
+          "pos_norm": [
+            0.52,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            7,
+            370
+          ],
+          "pos_norm": [
+            0.014,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            492
+          ],
+          "pos_norm": [
+            0.188,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true,
+          "note": "left garage bay door"
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true,
+          "note": "right garage bay door"
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            442,
+            250
+          ],
+          "center_norm": [
+            0.884,
+            0.5
+          ]
+        }
+      ]
+    },
+    "3C": {
+      "tile_id": "3C",
+      "archetype": "straight_street_E_garage",
+      "image_file": "3C.jpg",
+      "annotated_file": "_annotated/3C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            155
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.31
+          ],
+          "center_norm": [
+            0.848,
+            0.156
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Middle-Right Street",
+          "bbox_px": [
+            348,
+            155,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.31,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.5
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Restroom",
+          "bbox_px": [
+            13,
+            13,
+            135,
+            229
+          ],
+          "bbox_norm": [
+            0.026,
+            0.026,
+            0.27,
+            0.458
+          ],
+          "center_norm": [
+            0.148,
+            0.242
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Reception",
+          "bbox_px": [
+            139,
+            13,
+            338,
+            172
+          ],
+          "bbox_norm": [
+            0.278,
+            0.026,
+            0.676,
+            0.344
+          ],
+          "center_norm": [
+            0.476,
+            0.184
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Garage (L-shaped)",
+          "bbox_px": [
+            13,
+            175,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.026,
+            0.35,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.352,
+            0.66
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            136,
+            50
+          ],
+          "pos_norm": [
+            0.272,
+            0.1
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            35,
+            230
+          ],
+          "pos_norm": [
+            0.07,
+            0.46
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            178,
+            174
+          ],
+          "pos_norm": [
+            0.356,
+            0.348
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            94,
+            6
+          ],
+          "pos_norm": [
+            0.188,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            6,
+            130
+          ],
+          "pos_norm": [
+            0.012,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            263,
+            6
+          ],
+          "pos_norm": [
+            0.526,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            6,
+            370
+          ],
+          "pos_norm": [
+            0.012,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            492
+          ],
+          "pos_norm": [
+            0.188,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true,
+          "note": "left garage bay door"
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true,
+          "note": "right garage bay door"
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            442,
+            242
+          ],
+          "center_norm": [
+            0.884,
+            0.484
+          ]
+        }
+      ]
+    },
+    "4B": {
+      "tile_id": "4B",
+      "archetype": "straight_street_E_4room",
+      "image_file": "4B.jpg",
+      "annotated_file": "_annotated/4B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            154
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.308
+          ],
+          "center_norm": [
+            0.848,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Middle-Right Street",
+          "bbox_px": [
+            348,
+            154,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.308,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Clinic / Dentist Office",
+          "bbox_px": [
+            13,
+            13,
+            224,
+            280
+          ],
+          "bbox_norm": [
+            0.026,
+            0.026,
+            0.448,
+            0.56
+          ],
+          "center_norm": [
+            0.236,
+            0.292
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Checkered Hallway",
+          "bbox_px": [
+            229,
+            14,
+            337,
+            205
+          ],
+          "bbox_norm": [
+            0.458,
+            0.028,
+            0.674,
+            0.41
+          ],
+          "center_norm": [
+            0.566,
+            0.22
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Waiting Room (Chairs)",
+          "bbox_px": [
+            13,
+            284,
+            224,
+            486
+          ],
+          "bbox_norm": [
+            0.026,
+            0.568,
+            0.448,
+            0.972
+          ],
+          "center_norm": [
+            0.236,
+            0.77
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Archive Office",
+          "bbox_px": [
+            228,
+            207,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.456,
+            0.414,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.566,
+            0.692
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            50
+          ],
+          "pos_norm": [
+            0.452,
+            0.1
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            190,
+            282
+          ],
+          "pos_norm": [
+            0.38,
+            0.564
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_1",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            244
+          ],
+          "pos_norm": [
+            0.452,
+            0.488
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            260,
+            206
+          ],
+          "pos_norm": [
+            0.52,
+            0.412
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            320
+          ],
+          "pos_norm": [
+            0.452,
+            0.64
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            92,
+            8
+          ],
+          "pos_norm": [
+            0.184,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            7,
+            130
+          ],
+          "pos_norm": [
+            0.014,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            261,
+            8
+          ],
+          "pos_norm": [
+            0.522,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            7,
+            370
+          ],
+          "pos_norm": [
+            0.014,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            492
+          ],
+          "pos_norm": [
+            0.188,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            442,
+            250
+          ],
+          "center_norm": [
+            0.884,
+            0.5
+          ]
+        }
+      ]
+    },
+    "4E": {
+      "tile_id": "4E",
+      "archetype": "straight_street_E_4room",
+      "image_file": "4E.jpg",
+      "annotated_file": "_annotated/4E.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            154
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.308
+          ],
+          "center_norm": [
+            0.848,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Middle-Right Street",
+          "bbox_px": [
+            348,
+            154,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.696,
+            0.308,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Office Desks",
+          "bbox_px": [
+            13,
+            13,
+            224,
+            280
+          ],
+          "bbox_norm": [
+            0.026,
+            0.026,
+            0.448,
+            0.56
+          ],
+          "center_norm": [
+            0.236,
+            0.292
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Archive Hallway (North)",
+          "bbox_px": [
+            229,
+            14,
+            337,
+            205
+          ],
+          "bbox_norm": [
+            0.458,
+            0.028,
+            0.674,
+            0.41
+          ],
+          "center_norm": [
+            0.566,
+            0.22
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Conference Room (Oval Table)",
+          "bbox_px": [
+            13,
+            284,
+            224,
+            486
+          ],
+          "bbox_norm": [
+            0.026,
+            0.568,
+            0.448,
+            0.972
+          ],
+          "center_norm": [
+            0.236,
+            0.77
+          ],
+          "tile_edges": [
+            "W",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Archive Hallway (South)",
+          "bbox_px": [
+            228,
+            207,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.456,
+            0.414,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.566,
+            0.692
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            50
+          ],
+          "pos_norm": [
+            0.452,
+            0.1
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            190,
+            282
+          ],
+          "pos_norm": [
+            0.38,
+            0.564
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_1",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            244
+          ],
+          "pos_norm": [
+            0.452,
+            0.488
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            260,
+            206
+          ],
+          "pos_norm": [
+            0.52,
+            0.412
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            226,
+            320
+          ],
+          "pos_norm": [
+            0.452,
+            0.64
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            92,
+            8
+          ],
+          "pos_norm": [
+            0.184,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_1",
+          "edge": "W",
+          "pos_px": [
+            7,
+            130
+          ],
+          "pos_norm": [
+            0.014,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            260,
+            8
+          ],
+          "pos_norm": [
+            0.52,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "W",
+          "pos_px": [
+            7,
+            370
+          ],
+          "pos_norm": [
+            0.014,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            94,
+            492
+          ],
+          "pos_norm": [
+            0.188,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            262,
+            492
+          ],
+          "pos_norm": [
+            0.524,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            442,
+            250
+          ],
+          "center_norm": [
+            0.884,
+            0.5
+          ]
+        }
+      ]
+    },
+    "4C": {
+      "tile_id": "4C",
+      "archetype": "straight_street_W_4room",
+      "image_file": "4C.jpg",
+      "annotated_file": "_annotated/4C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            154
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.308
+          ],
+          "center_norm": [
+            0.152,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Middle-Left Street",
+          "bbox_px": [
+            0,
+            154,
+            152,
+            344
+          ],
+          "bbox_norm": [
+            0.0,
+            0.308,
+            0.304,
+            0.688
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            344,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.688,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Checkered Hallway",
+          "bbox_px": [
+            161,
+            12,
+            272,
+            205
+          ],
+          "bbox_norm": [
+            0.322,
+            0.024,
+            0.544,
+            0.41
+          ],
+          "center_norm": [
+            0.432,
+            0.216
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Kitchen",
+          "bbox_px": [
+            275,
+            12,
+            486,
+            281
+          ],
+          "bbox_norm": [
+            0.55,
+            0.024,
+            0.972,
+            0.562
+          ],
+          "center_norm": [
+            0.76,
+            0.292
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Archive Office",
+          "bbox_px": [
+            161,
+            207,
+            272,
+            486
+          ],
+          "bbox_norm": [
+            0.322,
+            0.414,
+            0.544,
+            0.972
+          ],
+          "center_norm": [
+            0.432,
+            0.692
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Break Room",
+          "bbox_px": [
+            275,
+            284,
+            485,
+            485
+          ],
+          "bbox_norm": [
+            0.55,
+            0.568,
+            0.97,
+            0.97
+          ],
+          "center_norm": [
+            0.76,
+            0.768
+          ],
+          "tile_edges": [
+            "E",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            48
+          ],
+          "pos_norm": [
+            0.548,
+            0.096
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            241,
+            206
+          ],
+          "pos_norm": [
+            0.482,
+            0.412
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            244
+          ],
+          "pos_norm": [
+            0.548,
+            0.488
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            309,
+            282
+          ],
+          "pos_norm": [
+            0.618,
+            0.564
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            318
+          ],
+          "pos_norm": [
+            0.548,
+            0.636
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            237,
+            6
+          ],
+          "pos_norm": [
+            0.474,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            406,
+            6
+          ],
+          "pos_norm": [
+            0.812,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "E",
+          "pos_px": [
+            492,
+            130
+          ],
+          "pos_norm": [
+            0.984,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            238,
+            492
+          ],
+          "pos_norm": [
+            0.476,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "E",
+          "pos_px": [
+            492,
+            370
+          ],
+          "pos_norm": [
+            0.984,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            406,
+            492
+          ],
+          "pos_norm": [
+            0.812,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_w",
+          "center_px": [
+            56,
+            215
+          ],
+          "center_norm": [
+            0.112,
+            0.43
+          ]
+        }
+      ]
+    },
+    "4D": {
+      "tile_id": "4D",
+      "archetype": "straight_street_W_4room",
+      "image_file": "4D.jpg",
+      "annotated_file": "_annotated/4D.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            154
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.308
+          ],
+          "center_norm": [
+            0.152,
+            0.154
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Middle-Left Street",
+          "bbox_px": [
+            0,
+            154,
+            152,
+            344
+          ],
+          "bbox_norm": [
+            0.0,
+            0.308,
+            0.304,
+            0.688
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            344,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.688,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Archive Hallway (North)",
+          "bbox_px": [
+            161,
+            12,
+            272,
+            205
+          ],
+          "bbox_norm": [
+            0.322,
+            0.024,
+            0.544,
+            0.41
+          ],
+          "center_norm": [
+            0.432,
+            0.216
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Office Desks",
+          "bbox_px": [
+            275,
+            12,
+            486,
+            281
+          ],
+          "bbox_norm": [
+            0.55,
+            0.024,
+            0.972,
+            0.562
+          ],
+          "center_norm": [
+            0.76,
+            0.292
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_3",
+          "type": "building",
+          "label": "Archive Hallway (South)",
+          "bbox_px": [
+            161,
+            207,
+            272,
+            486
+          ],
+          "bbox_norm": [
+            0.322,
+            0.414,
+            0.544,
+            0.972
+          ],
+          "center_norm": [
+            0.432,
+            0.692
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_4",
+          "type": "building",
+          "label": "Conference Room (Oval Table)",
+          "bbox_px": [
+            275,
+            284,
+            485,
+            485
+          ],
+          "bbox_norm": [
+            0.55,
+            0.568,
+            0.97,
+            0.97
+          ],
+          "center_norm": [
+            0.76,
+            0.768
+          ],
+          "tile_edges": [
+            "E",
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            48
+          ],
+          "pos_norm": [
+            0.548,
+            0.096
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_1",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            241,
+            206
+          ],
+          "pos_norm": [
+            0.482,
+            0.412
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_2",
+          "to": "room_3",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            244
+          ],
+          "pos_norm": [
+            0.548,
+            0.488
+          ],
+          "orient": "V"
+        },
+        {
+          "from": "room_2",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            310,
+            282
+          ],
+          "pos_norm": [
+            0.62,
+            0.564
+          ],
+          "orient": "H"
+        },
+        {
+          "from": "room_3",
+          "to": "room_4",
+          "type": "fixed_opening",
+          "pos_px": [
+            274,
+            318
+          ],
+          "pos_norm": [
+            0.548,
+            0.636
+          ],
+          "orient": "V"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            237,
+            6
+          ],
+          "pos_norm": [
+            0.474,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "N",
+          "pos_px": [
+            406,
+            6
+          ],
+          "pos_norm": [
+            0.812,
+            0.012
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "E",
+          "pos_px": [
+            492,
+            130
+          ],
+          "pos_norm": [
+            0.984,
+            0.26
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_3",
+          "edge": "S",
+          "pos_px": [
+            238,
+            492
+          ],
+          "pos_norm": [
+            0.476,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "E",
+          "pos_px": [
+            492,
+            370
+          ],
+          "pos_norm": [
+            0.984,
+            0.74
+          ],
+          "orient": "V",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_4",
+          "edge": "S",
+          "pos_px": [
+            406,
+            492
+          ],
+          "pos_norm": [
+            0.812,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_sw",
+          "center_px": [
+            64,
+            428
+          ],
+          "center_norm": [
+            0.128,
+            0.856
+          ]
+        }
+      ]
+    },
+    "5B": {
+      "tile_id": "5B",
+      "archetype": "U_street_N_2room",
+      "image_file": "5B.jpg",
+      "annotated_file": "_annotated/5B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            152
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.304
+          ],
+          "center_norm": [
+            0.5,
+            0.152
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Shop Display Room",
+          "bbox_px": [
+            162,
+            160,
+            337,
+            327
+          ],
+          "bbox_norm": [
+            0.324,
+            0.32,
+            0.674,
+            0.654
+          ],
+          "center_norm": [
+            0.5,
+            0.488
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Storage / Aisles",
+          "bbox_px": [
+            162,
+            331,
+            340,
+            485
+          ],
+          "bbox_norm": [
+            0.324,
+            0.662,
+            0.68,
+            0.97
+          ],
+          "center_norm": [
+            0.502,
+            0.816
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            290,
+            332
+          ],
+          "pos_norm": [
+            0.58,
+            0.664
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            492
+          ],
+          "pos_norm": [
+            0.5,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            448,
+            250
+          ],
+          "center_norm": [
+            0.896,
+            0.5
+          ]
+        }
+      ]
+    },
+    "5C": {
+      "tile_id": "5C",
+      "archetype": "U_street_N_2room",
+      "image_file": "5C.jpg",
+      "annotated_file": "_annotated/5C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            152
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.304
+          ],
+          "center_norm": [
+            0.5,
+            0.152
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Subway / Utility Room (North)",
+          "bbox_px": [
+            162,
+            160,
+            337,
+            327
+          ],
+          "bbox_norm": [
+            0.324,
+            0.32,
+            0.674,
+            0.654
+          ],
+          "center_norm": [
+            0.5,
+            0.488
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Subway / Utility Room (South)",
+          "bbox_px": [
+            162,
+            331,
+            340,
+            485
+          ],
+          "bbox_norm": [
+            0.324,
+            0.662,
+            0.68,
+            0.97
+          ],
+          "center_norm": [
+            0.502,
+            0.816
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            275,
+            329
+          ],
+          "pos_norm": [
+            0.55,
+            0.658
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            492
+          ],
+          "pos_norm": [
+            0.5,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            446,
+            250
+          ],
+          "center_norm": [
+            0.892,
+            0.5
+          ]
+        }
+      ]
+    },
+    "5D": {
+      "tile_id": "5D",
+      "archetype": "U_street_N_2room",
+      "image_file": "5D.jpg",
+      "annotated_file": "_annotated/5D.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            152
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.304
+          ],
+          "center_norm": [
+            0.5,
+            0.152
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Bathroom",
+          "bbox_px": [
+            162,
+            160,
+            337,
+            327
+          ],
+          "bbox_norm": [
+            0.324,
+            0.32,
+            0.674,
+            0.654
+          ],
+          "center_norm": [
+            0.5,
+            0.488
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Bloody Locker / Corridor",
+          "bbox_px": [
+            162,
+            331,
+            340,
+            485
+          ],
+          "bbox_norm": [
+            0.324,
+            0.662,
+            0.68,
+            0.97
+          ],
+          "center_norm": [
+            0.502,
+            0.816
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            290,
+            328
+          ],
+          "pos_norm": [
+            0.58,
+            0.656
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            492
+          ],
+          "pos_norm": [
+            0.5,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true,
+          "note": "painted doorway frame on tile edge (not highlighted in green in _annotated)"
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            446,
+            250
+          ],
+          "center_norm": [
+            0.892,
+            0.5
+          ]
+        }
+      ]
+    },
+    "5E": {
+      "tile_id": "5E",
+      "archetype": "U_street_N_2room",
+      "image_file": "5E.jpg",
+      "annotated_file": "_annotated/5E.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            152
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.304
+          ],
+          "center_norm": [
+            0.5,
+            0.152
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Shop Display Room",
+          "bbox_px": [
+            162,
+            160,
+            337,
+            327
+          ],
+          "bbox_norm": [
+            0.324,
+            0.32,
+            0.674,
+            0.654
+          ],
+          "center_norm": [
+            0.5,
+            0.488
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Storage / Aisles",
+          "bbox_px": [
+            162,
+            331,
+            340,
+            485
+          ],
+          "bbox_norm": [
+            0.324,
+            0.662,
+            0.68,
+            0.97
+          ],
+          "center_norm": [
+            0.502,
+            0.816
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            290,
+            328
+          ],
+          "pos_norm": [
+            0.58,
+            0.656
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            492
+          ],
+          "pos_norm": [
+            0.5,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            443,
+            250
+          ],
+          "center_norm": [
+            0.886,
+            0.5
+          ]
+        },
+        {
+          "zone_id": "street_w",
+          "center_px": [
+            78,
+            304
+          ],
+          "center_norm": [
+            0.156,
+            0.608
+          ]
+        }
+      ]
+    },
+    "5F": {
+      "tile_id": "5F",
+      "archetype": "U_street_N_2room",
+      "image_file": "5F.jpg",
+      "annotated_file": "_annotated/5F.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            348,
+            152
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.696,
+            0.304
+          ],
+          "center_norm": [
+            0.5,
+            0.152
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Purple Bathroom",
+          "bbox_px": [
+            162,
+            160,
+            337,
+            327
+          ],
+          "bbox_norm": [
+            0.324,
+            0.32,
+            0.674,
+            0.654
+          ],
+          "center_norm": [
+            0.5,
+            0.488
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Bloody Corridor",
+          "bbox_px": [
+            162,
+            331,
+            340,
+            485
+          ],
+          "bbox_norm": [
+            0.324,
+            0.662,
+            0.68,
+            0.97
+          ],
+          "center_norm": [
+            0.502,
+            0.816
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            290,
+            329
+          ],
+          "pos_norm": [
+            0.58,
+            0.658
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            492
+          ],
+          "pos_norm": [
+            0.5,
+            0.984
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            443,
+            250
+          ],
+          "center_norm": [
+            0.886,
+            0.5
+          ]
+        },
+        {
+          "zone_id": "street_w",
+          "center_px": [
+            79,
+            304
+          ],
+          "center_norm": [
+            0.158,
+            0.608
+          ]
+        }
+      ]
+    },
+    "6B": {
+      "tile_id": "6B",
+      "archetype": "twin_streets_EW_diner",
+      "image_file": "6B.jpg",
+      "annotated_file": "_annotated/6B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Restroom",
+          "bbox_px": [
+            162,
+            14,
+            338,
+            163
+          ],
+          "bbox_norm": [
+            0.324,
+            0.028,
+            0.676,
+            0.326
+          ],
+          "center_norm": [
+            0.5,
+            0.176
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Red-Booth Diner",
+          "bbox_px": [
+            162,
+            166,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.324,
+            0.332,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.5,
+            0.652
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            216,
+            163
+          ],
+          "pos_norm": [
+            0.432,
+            0.326
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            250,
+            3
+          ],
+          "pos_norm": [
+            0.5,
+            0.006
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            498
+          ],
+          "pos_norm": [
+            0.5,
+            0.996
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_e",
+          "center_px": [
+            451,
+            250
+          ],
+          "center_norm": [
+            0.902,
+            0.5
+          ]
+        }
+      ]
+    },
+    "6C": {
+      "tile_id": "6C",
+      "archetype": "twin_streets_EW_diner",
+      "image_file": "6C.jpg",
+      "annotated_file": "_annotated/6C.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            152
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.304
+          ],
+          "center_norm": [
+            0.152,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            152,
+            152,
+            346
+          ],
+          "bbox_norm": [
+            0.0,
+            0.304,
+            0.304,
+            0.692
+          ],
+          "center_norm": [
+            0.152,
+            0.498
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": true,
+          "is_intersection": false
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Street Crosswalk",
+          "bbox_px": [
+            0,
+            346,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.692,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            0,
+            500,
+            152
+          ],
+          "bbox_norm": [
+            0.696,
+            0.0,
+            1.0,
+            0.304
+          ],
+          "center_norm": [
+            0.848,
+            0.152
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            348,
+            152,
+            500,
+            346
+          ],
+          "bbox_norm": [
+            0.696,
+            0.304,
+            1.0,
+            0.692
+          ],
+          "center_norm": [
+            0.848,
+            0.498
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Street Crosswalk",
+          "bbox_px": [
+            348,
+            346,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.696,
+            0.692,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.848,
+            0.846
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Restroom",
+          "bbox_px": [
+            162,
+            14,
+            338,
+            163
+          ],
+          "bbox_norm": [
+            0.324,
+            0.028,
+            0.676,
+            0.326
+          ],
+          "center_norm": [
+            0.5,
+            0.176
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        },
+        {
+          "id": "room_2",
+          "type": "building",
+          "label": "Red-Booth Diner",
+          "bbox_px": [
+            162,
+            166,
+            338,
+            486
+          ],
+          "bbox_norm": [
+            0.324,
+            0.332,
+            0.676,
+            0.972
+          ],
+          "center_norm": [
+            0.5,
+            0.652
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "room_1",
+          "to": "room_2",
+          "type": "fixed_opening",
+          "pos_px": [
+            216,
+            165
+          ],
+          "pos_norm": [
+            0.432,
+            0.33
+          ],
+          "orient": "H"
+        }
+      ],
+      "tile_edge_openings": [
+        {
+          "zone_id": "room_1",
+          "edge": "N",
+          "pos_px": [
+            250,
+            8
+          ],
+          "pos_norm": [
+            0.5,
+            0.016
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        },
+        {
+          "zone_id": "room_2",
+          "edge": "S",
+          "pos_px": [
+            250,
+            493
+          ],
+          "pos_norm": [
+            0.5,
+            0.986
+          ],
+          "orient": "H",
+          "requires_door_token_slot": true
+        }
+      ],
+      "manholes": [
+        {
+          "zone_id": "street_w",
+          "center_px": [
+            69,
+            257
+          ],
+          "center_norm": [
+            0.138,
+            0.514
+          ]
+        }
+      ]
+    },
+    "7B": {
+      "tile_id": "7B",
+      "archetype": "ring_street_1room_sealed",
+      "image_file": "7B.jpg",
+      "annotated_file": "_annotated/7B.jpg",
+      "reference_size_px": [
+        500,
+        500
+      ],
+      "zones": [
+        {
+          "id": "street_nw",
+          "type": "street",
+          "label": "Top-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            0,
+            152,
+            155
+          ],
+          "bbox_norm": [
+            0.0,
+            0.0,
+            0.304,
+            0.31
+          ],
+          "center_norm": [
+            0.152,
+            0.156
+          ],
+          "tile_edges": [
+            "N",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_n",
+          "type": "street",
+          "label": "Top-Center Street",
+          "bbox_px": [
+            152,
+            0,
+            344,
+            155
+          ],
+          "bbox_norm": [
+            0.304,
+            0.0,
+            0.688,
+            0.31
+          ],
+          "center_norm": [
+            0.496,
+            0.156
+          ],
+          "tile_edges": [
+            "N"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_ne",
+          "type": "street",
+          "label": "Top-Right Corner Intersection",
+          "bbox_px": [
+            344,
+            0,
+            500,
+            155
+          ],
+          "bbox_norm": [
+            0.688,
+            0.0,
+            1.0,
+            0.31
+          ],
+          "center_norm": [
+            0.844,
+            0.156
+          ],
+          "tile_edges": [
+            "N",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_w",
+          "type": "street",
+          "label": "Left-Center Street",
+          "bbox_px": [
+            0,
+            155,
+            152,
+            344
+          ],
+          "bbox_norm": [
+            0.0,
+            0.31,
+            0.304,
+            0.688
+          ],
+          "center_norm": [
+            0.152,
+            0.5
+          ],
+          "tile_edges": [
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_e",
+          "type": "street",
+          "label": "Right-Center Street",
+          "bbox_px": [
+            344,
+            155,
+            500,
+            344
+          ],
+          "bbox_norm": [
+            0.688,
+            0.31,
+            1.0,
+            0.688
+          ],
+          "center_norm": [
+            0.844,
+            0.5
+          ],
+          "tile_edges": [
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": false,
+          "manhole_note": "Visual artwork shows a manhole cover on street_e, but it is NOT circled in purple in _annotated/7B.jpg. Verify against physical tile / Mission setup."
+        },
+        {
+          "id": "street_sw",
+          "type": "street",
+          "label": "Bottom-Left Corner Intersection",
+          "bbox_px": [
+            0,
+            344,
+            152,
+            500
+          ],
+          "bbox_norm": [
+            0.0,
+            0.688,
+            0.304,
+            1.0
+          ],
+          "center_norm": [
+            0.152,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "W"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "street_s",
+          "type": "street",
+          "label": "Bottom-Center Street",
+          "bbox_px": [
+            152,
+            344,
+            344,
+            500
+          ],
+          "bbox_norm": [
+            0.304,
+            0.688,
+            0.688,
+            1.0
+          ],
+          "center_norm": [
+            0.496,
+            0.844
+          ],
+          "tile_edges": [
+            "S"
+          ],
+          "has_manhole": false,
+          "is_intersection": false
+        },
+        {
+          "id": "street_se",
+          "type": "street",
+          "label": "Bottom-Right Corner Intersection",
+          "bbox_px": [
+            344,
+            344,
+            500,
+            500
+          ],
+          "bbox_norm": [
+            0.688,
+            0.688,
+            1.0,
+            1.0
+          ],
+          "center_norm": [
+            0.844,
+            0.844
+          ],
+          "tile_edges": [
+            "S",
+            "E"
+          ],
+          "has_manhole": false,
+          "is_intersection": true
+        },
+        {
+          "id": "room_1",
+          "type": "building",
+          "label": "Central Utility / Generator Room (Sealed)",
+          "bbox_px": [
+            163,
+            165,
+            338,
+            336
+          ],
+          "bbox_norm": [
+            0.326,
+            0.33,
+            0.676,
+            0.672
+          ],
+          "center_norm": [
+            0.5,
+            0.5
+          ],
+          "tile_edges": [],
+          "building_group": "b1",
+          "searchable": true
+        }
+      ],
+      "internal_connections": [
+        {
+          "from": "street_nw",
+          "to": "street_n",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_n",
+          "to": "street_ne",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_nw",
+          "to": "street_w",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_w",
+          "to": "street_sw",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_ne",
+          "to": "street_e",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_e",
+          "to": "street_se",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_sw",
+          "to": "street_s",
+          "type": "street_adjacent"
+        },
+        {
+          "from": "street_s",
+          "to": "street_se",
+          "type": "street_adjacent"
+        }
+      ],
+      "tile_edge_openings": [],
+      "manholes": []
+    }
+  }
+}

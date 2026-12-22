@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.28 (Mission 08: Zombie Police)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)"
+  },
+  "mission_id": "08",
+  "name": "Zombie Police",
+  "difficulty": "hard",
+  "duration_minutes": 180,
+  "min_survivors": 6,
+  "layout": [
+    {
+      "tile_id": "2C",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "7B",
+      "grid_pos": [
+        1,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "4B",
+      "grid_pos": [
+        2,
+        0
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "tile_id": "1B",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "5C",
+      "grid_pos": [
+        1,
+        1
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "3C",
+      "grid_pos": [
+        2,
+        1
+      ],
+      "rotation_deg": 180
+    }
+  ],
+  "player_start": {
+    "tile_id": "1B",
+    "zone_id": "street_nw"
+  },
+  "bunker_zone": {
+    "tile_id": "7B",
+    "zone_id": "room_1"
+  },
+  "spawn_zones": [
+    {
+      "id": "spawn_red_1",
+      "tile_id": "2C",
+      "zone_id": "street_nw",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_red_2",
+      "tile_id": "7B",
+      "zone_id": "street_ne",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_blue_1",
+      "tile_id": "2C",
+      "zone_id": "street_se",
+      "color": "blue",
+      "active": false,
+      "activate_on_objective": "obj_blue"
+    },
+    {
+      "id": "spawn_red_3",
+      "tile_id": "1B",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_red_4",
+      "tile_id": "5C",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    }
+  ],
+  "initial_zombies": [],
+  "doors": [
+    {
+      "tile_id": "2C",
+      "from_zone": "room_2",
+      "to_zone": "street_n",
+      "building_id": "2C_b1",
+      "state": "closed",
+      "color": "blue",
+      "id": "door_08_01",
+      "requires_objective": "obj_blue"
+    },
+    {
+      "tile_id": "7B",
+      "from_zone": "room_1",
+      "to_zone": "street_e",
+      "building_id": "7B_b1",
+      "state": "closed",
+      "color": "green",
+      "id": "door_08_02",
+      "requires_objective": "obj_green"
+    },
+    {
+      "tile_id": "4B",
+      "from_zone": "street_ne",
+      "to_zone": "room_2",
+      "building_id": "4B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_08_03"
+    },
+    {
+      "tile_id": "1B",
+      "from_zone": "street_n",
+      "to_zone": "room_1",
+      "building_id": "1B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_08_04"
+    },
+    {
+      "tile_id": "5C",
+      "from_zone": "street_n",
+      "to_zone": "room_1",
+      "building_id": "5C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_08_05"
+    },
+    {
+      "tile_id": "3C",
+      "from_zone": "street_se",
+      "to_zone": "room_3",
+      "building_id": "3C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_08_06"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "pimpmobile_1",
+      "type": "pimpmobile",
+      "tile_id": "1B",
+      "zone_id": "street_ne",
+      "drivable": true,
+      "searchable": true,
+      "search_limit": 1,
+      "search_rule": "random_unique_from_pool",
+      "unique_pool": [
+        "ma_shotgun",
+        "evil_twins"
+      ]
+    },
+    {
+      "id": "police_car_1",
+      "type": "police_car",
+      "tile_id": "5C",
+      "zone_id": "street_ne",
+      "drivable": true,
+      "searchable": true,
+      "search_limit": null,
+      "search_rule": "draw_until_weapon_discard_others_aaahh_interrupts"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj_green",
+      "tile_id": "2C",
+      "zone_id": "room_3",
+      "color": "green",
+      "xp_reward": 5,
+      "required_for_win": false,
+      "unlocks_door_color": "green"
+    },
+    {
+      "id": "obj_blue",
+      "tile_id": "4B",
+      "zone_id": "room_3",
+      "color": "blue",
+      "xp_reward": 5,
+      "required_for_win": false,
+      "unlocks_door_color": "blue",
+      "activates_spawn_color": "blue"
+    },
+    {
+      "id": "obj_red_bonus",
+      "tile_id": "5C",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": false
+    }
+  ],
+  "win_conditions": [
+    {
+      "type": "occupy_and_clean_zone",
+      "tile_id": "7B",
+      "zone_id": "room_1",
+      "min_survivors": 1
+    }
+  ],
+  "special_rules": {
+    "allow_driving": true,
+    "objective_xp": 5,
+    "blue_objective_activates_blue_spawn": true,
+    "pimpmobile_search_once": true,
+    "pimpmobile_pool": [
+      "ma_shotgun",
+      "evil_twins"
+    ],
+    "police_car_repeatable_search": true,
+    "police_car_draw_until_weapon": true,
+    "police_car_aaahh_interrupts": true
+  }
+}

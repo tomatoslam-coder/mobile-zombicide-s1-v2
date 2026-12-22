@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.20 (Mission 00: Tutorial)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)"
+  },
+  "mission_id": "00",
+  "name": "Tutorial",
+  "difficulty": "tutorial",
+  "duration_minutes": 20,
+  "min_survivors": 4,
+  "layout": [
+    {
+      "tile_id": "2B",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "tile_id": "1B",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 0
+    }
+  ],
+  "player_start": {
+    "tile_id": "1B",
+    "zone_id": "room_2"
+  },
+  "spawn_zones": [
+    {
+      "id": "spawn_1",
+      "tile_id": "2B",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    }
+  ],
+  "initial_zombies": [
+    {
+      "tile_id": "2B",
+      "zone_id": "street_e",
+      "zombie_type": "walker",
+      "count": 1
+    },
+    {
+      "tile_id": "1B",
+      "zone_id": "street_e",
+      "zombie_type": "walker",
+      "count": 1
+    }
+  ],
+  "doors": [
+    {
+      "tile_id": "2B",
+      "from_zone": "room_2",
+      "to_zone": "street_n",
+      "building_id": "2B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_00_01"
+    },
+    {
+      "tile_id": "1B",
+      "from_zone": "room_3",
+      "to_zone": "street_se",
+      "building_id": "1B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_00_02"
+    }
+  ],
+  "vehicles": [],
+  "objectives": [
+    {
+      "id": "obj_1",
+      "tile_id": "2B",
+      "zone_id": "room_3",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    }
+  ],
+  "win_conditions": [
+    {
+      "type": "take_all_objectives"
+    }
+  ],
+  "special_rules": {
+    "zombie_deck_ids": [
+      1,
+      2,
+      3,
+      4,
+      41
+    ],
+    "exclude_from_starting_equipment": [
+      "pistol",
+      "fire_axe",
+      "crowbar"
+    ],
+    "equipment_deck_top_stack": [
+      "pistol",
+      "fire_axe",
+      "crowbar"
+    ],
+    "deal_pans_as_usual": true,
+    "allow_driving": false
+  }
+}

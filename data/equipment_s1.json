@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "schema_version": "1.1",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "Verified against Zombicide S1 Official Rulebook (p.3-4, 7, 10, 15-17), physical cards, and SPEC_LOCK.md v1.0 FINAL (ADJ-27..31)",
+    "total_cards": 62,
+    "total_types": 26,
+    "note": "Ma's Shotgun is the official English name for the Pimpmobile blade/gun combo card (listed as Gunblade in photo translation). Goalie Mask is confirmed official English name."
+  },
+  "crafting_recipes": [
+    {
+      "id": "craft_molotov",
+      "inputs": [
+        "glass_bottle",
+        "gasoline"
+      ],
+      "output": "molotov",
+      "action_cost": 0,
+      "consume_inputs": true
+    },
+    {
+      "id": "craft_sniper_rifle",
+      "inputs": [
+        "rifle",
+        "scope"
+      ],
+      "output": "sniper_rifle",
+      "action_cost": 0,
+      "consume_inputs": true,
+      "dismantle_returns": [
+        "rifle",
+        "scope"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "aaahh",
+      "name": "Aaahh!!",
+      "category": "event",
+      "count": 4,
+      "in_search_deck": true,
+      "active_in_bag": false,
+      "effect": "spawn_walker_in_searched_zone_and_end_car_search"
+    },
+    {
+      "id": "baseball_bat",
+      "name": "Baseball Bat",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 3,
+          "damage": 1,
+          "noisy": false
+        }
+      ]
+    },
+    {
+      "id": "canned_food",
+      "name": "Canned Food",
+      "category": "food",
+      "count": 3,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "mission_supply_item"
+    },
+    {
+      "id": "chainsaw",
+      "name": "Chainsaw",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": false,
+      "can_open_door": true,
+      "open_door_noisy": true,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 5,
+          "accuracy": 5,
+          "damage": 2,
+          "noisy": true
+        }
+      ]
+    },
+    {
+      "id": "crowbar",
+      "name": "Crowbar",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "starting_pool": true,
+      "dual": false,
+      "can_open_door": true,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 4,
+          "damage": 1,
+          "noisy": false
+        }
+      ],
+      "starting_pool_count": 1
+    },
+    {
+      "id": "evil_twins",
+      "name": "Evil Twins",
+      "category": "weapon",
+      "count": 1,
+      "in_search_deck": false,
+      "set_aside": true,
+      "source_special": "pimpmobile",
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 2,
+          "accuracy": 4,
+          "damage": 1,
+          "noisy": true
+        }
+      ],
+      "note": "Two pistols counted as one card slot."
+    },
+    {
+      "id": "fire_axe",
+      "name": "Fire Axe",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "starting_pool": true,
+      "dual": false,
+      "can_open_door": true,
+      "open_door_noisy": true,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 4,
+          "damage": 2,
+          "noisy": false
+        }
+      ],
+      "starting_pool_count": 1
+    },
+    {
+      "id": "flashlight",
+      "name": "Flashlight",
+      "category": "utility",
+      "count": 2,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "draw_1_extra_card_when_searching"
+    },
+    {
+      "id": "gasoline",
+      "name": "Gasoline",
+      "category": "ingredient",
+      "count": 2,
+      "in_search_deck": true,
+      "active_in_bag": false,
+      "combine_with": "glass_bottle",
+      "combine_output": "molotov"
+    },
+    {
+      "id": "glass_bottle",
+      "name": "Glass Bottle",
+      "category": "ingredient",
+      "count": 2,
+      "in_search_deck": true,
+      "active_in_bag": false,
+      "combine_with": "gasoline",
+      "combine_output": "molotov"
+    },
+    {
+      "id": "goalie_mask",
+      "name": "Goalie Mask",
+      "category": "utility",
+      "count": 1,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "discard_to_negate_1_wound"
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 2,
+          "accuracy": 4,
+          "damage": 1,
+          "noisy": false
+        }
+      ]
+    },
+    {
+      "id": "ma_shotgun",
+      "name": "Ma's Shotgun",
+      "category": "weapon",
+      "count": 1,
+      "in_search_deck": false,
+      "set_aside": true,
+      "source_special": "pimpmobile",
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": true,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 3,
+          "damage": 2,
+          "noisy": false
+        },
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 2,
+          "accuracy": 3,
+          "damage": 2,
+          "noisy": true
+        }
+      ],
+      "reload_profiles": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "machete",
+      "name": "Machete",
+      "category": "weapon",
+      "count": 4,
+      "in_search_deck": true,
+      "dual": true,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 4,
+          "damage": 2,
+          "noisy": false
+        }
+      ]
+    },
+    {
+      "id": "molotov",
+      "name": "Molotov",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": false,
+      "set_aside": true,
+      "source_special": "crafted",
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "discard_after_use": true,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": null,
+          "accuracy": null,
+          "damage": "kill_all",
+          "noisy": true
+        }
+      ],
+      "effect": "kill_all_actors_in_target_zone_including_survivors_and_abomination"
+    },
+    {
+      "id": "pan",
+      "name": "Pan",
+      "category": "weapon",
+      "count": 3,
+      "in_search_deck": false,
+      "starting_pool": true,
+      "set_aside": true,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "melee",
+          "range_min": 0,
+          "range_max": 0,
+          "dice": 1,
+          "accuracy": 6,
+          "damage": 1,
+          "noisy": false
+        }
+      ],
+      "starting_pool_count": 3
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "category": "weapon",
+      "count": 3,
+      "in_search_deck": true,
+      "starting_pool": true,
+      "dual": true,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 1,
+          "accuracy": 4,
+          "damage": 1,
+          "noisy": true
+        }
+      ],
+      "starting_pool_count": 1
+    },
+    {
+      "id": "plenty_of_ammo",
+      "name": "Plenty of Ammo",
+      "category": "utility",
+      "count": 3,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "reroll_all_dice_for_listed_weapons",
+      "applies_to": [
+        "pistol",
+        "evil_twins",
+        "rifle",
+        "sniper_rifle"
+      ]
+    },
+    {
+      "id": "plenty_of_shells",
+      "name": "Plenty of Shells",
+      "category": "utility",
+      "count": 3,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "reroll_all_dice_for_listed_weapons",
+      "applies_to": [
+        "sawed_off_shotgun",
+        "shotgun",
+        "ma_shotgun"
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "category": "food",
+      "count": 3,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "mission_supply_item"
+    },
+    {
+      "id": "rifle",
+      "name": "Rifle",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "combine_with": "scope",
+      "combine_output": "sniper_rifle",
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 1,
+          "range_max": 3,
+          "dice": 1,
+          "accuracy": 3,
+          "damage": 1,
+          "noisy": true
+        }
+      ]
+    },
+    {
+      "id": "sawed_off_shotgun",
+      "name": "Sawed-off Shotgun",
+      "category": "weapon",
+      "count": 4,
+      "in_search_deck": true,
+      "dual": true,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": true,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 2,
+          "accuracy": 3,
+          "damage": 1,
+          "noisy": true
+        }
+      ],
+      "reload_profiles": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "scope",
+      "name": "Scope",
+      "category": "ingredient",
+      "count": 2,
+      "in_search_deck": true,
+      "active_in_bag": false,
+      "combine_with": "rifle",
+      "combine_output": "sniper_rifle"
+    },
+    {
+      "id": "shotgun",
+      "name": "Shotgun",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 2,
+          "accuracy": 4,
+          "damage": 2,
+          "noisy": true
+        }
+      ]
+    },
+    {
+      "id": "submachine_gun",
+      "name": "Submachine Gun",
+      "category": "weapon",
+      "count": 2,
+      "in_search_deck": true,
+      "dual": true,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 0,
+          "range_max": 1,
+          "dice": 3,
+          "accuracy": 5,
+          "damage": 1,
+          "noisy": true
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "category": "food",
+      "count": 3,
+      "in_search_deck": true,
+      "active_in_bag": true,
+      "effect": "mission_supply_item"
+    }
+  ],
+  "derived_items": [
+    {
+      "id": "sniper_rifle",
+      "name": "Sniper Rifle",
+      "category": "weapon",
+      "virtual": true,
+      "created_by_recipe": "craft_sniper_rifle",
+      "slot_size": 1,
+      "dual": false,
+      "can_open_door": false,
+      "open_door_noisy": false,
+      "reload": false,
+      "free_target_selection": true,
+      "profiles": [
+        {
+          "mode": "ranged",
+          "range_min": 1,
+          "range_max": 3,
+          "dice": 1,
+          "accuracy": 3,
+          "damage": 1,
+          "noisy": true
+        }
+      ]
+    }
+  ]
+}

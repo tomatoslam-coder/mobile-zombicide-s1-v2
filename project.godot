@@ -1,0 +1,23 @@
+; Engine configuration file.
+; Godot 4.4.x — Mobile Zombicide (Season 1) v2 Clean-Room Rebuild
+
+config_version=5
+
+[application]
+
+config/name="Mobile Zombicide S1 v2"
+config/description="Clean-room headless-first tactical engine for Zombicide Season 1"
+config/version="2.0.0-m1"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unsafe_property_access=0
+gdscript/warnings/unsafe_method_access=0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

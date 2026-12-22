@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "schema_version": "2.0",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.30 (Mission 10: Small Town)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)"
+  },
+  "mission_id": "10",
+  "name": "Small Town",
+  "difficulty": "hard",
+  "duration_minutes": 120,
+  "min_survivors": 4,
+  "layout": [
+    {
+      "tile_id": "7B",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "2B",
+      "grid_pos": [
+        1,
+        0
+      ],
+      "rotation_deg": 180
+    },
+    {
+      "tile_id": "5B",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "5C",
+      "grid_pos": [
+        1,
+        1
+      ],
+      "rotation_deg": 270
+    }
+  ],
+  "player_start": {
+    "tile_id": "5C",
+    "zone_id": "street_sw"
+  },
+  "spawn_zones": [
+    {
+      "id": "spawn_1",
+      "tile_id": "7B",
+      "zone_id": "street_ne",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_2",
+      "tile_id": "5B",
+      "zone_id": "street_nw",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_3",
+      "tile_id": "5C",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_4",
+      "tile_id": "5B",
+      "zone_id": "street_se",
+      "color": "red",
+      "active": true
+    }
+  ],
+  "initial_zombies": [],
+  "doors": [
+    {
+      "tile_id": "7B",
+      "from_zone": "street_w",
+      "to_zone": "room_1",
+      "building_id": "7B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_01"
+    },
+    {
+      "tile_id": "2B",
+      "from_zone": "street_se",
+      "to_zone": "room_4",
+      "building_id": "2B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_02"
+    },
+    {
+      "tile_id": "2B",
+      "from_zone": "room_1",
+      "to_zone": "street_nw",
+      "building_id": "2B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_03"
+    },
+    {
+      "tile_id": "5B",
+      "from_zone": "street_n",
+      "to_zone": "room_1",
+      "building_id": "5B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_04"
+    },
+    {
+      "tile_id": "5B",
+      "from_zone": "room_2",
+      "to_zone": "street_se",
+      "building_id": "5B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_05"
+    },
+    {
+      "tile_id": "5C",
+      "from_zone": "street_se",
+      "to_zone": "room_2",
+      "building_id": "5C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_10_06"
+    }
+  ],
+  "vehicles": [],
+  "objectives": [
+    {
+      "id": "obj_1",
+      "tile_id": "7B",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_2",
+      "tile_id": "2B",
+      "zone_id": "room_3",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_3",
+      "tile_id": "5B",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    },
+    {
+      "id": "obj_4",
+      "tile_id": "5C",
+      "zone_id": "room_1",
+      "color": "red",
+      "xp_reward": 5,
+      "required_for_win": true
+    }
+  ],
+  "win_conditions": [
+    {
+      "type": "take_all_objectives"
+    }
+  ],
+  "special_rules": {
+    "objective_xp": 5,
+    "allow_driving": false
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "schema_version": "2.1",
+    "edition": "zombicide_classic_season_1_1e",
+    "source": "rulebook-zombicide-season-1.pdf, p.26 (Mission 06: The Escape)",
+    "tiles_schema_ref": "zombicide_s1_tiles.json",
+    "depends_on": [
+      "ruleset_s1.json",
+      "zombicide_s1_tiles.json",
+      "spawn_s1.json",
+      "equipment_s1.json",
+      "survivors_s1.json"
+    ],
+    "zone_ids_validated": true,
+    "rotation_convention": "clockwise_degrees",
+    "doors_populated": true,
+    "audited_against": "SPEC_LOCK.md v1.0 FINAL + rulebook-zombicide-season-1.pdf (P.20-30)",
+    "v2_fixes": [
+      "Added missing 4th Zombie Spawn Zone spawn_4 at 7B:street_nw (top street between 2C and 7B, verified against P.26 map).",
+      "Marked door_06_03 (7B) and door_06_06 (5D) with smashed_door: true and added special_rules.pre_opened_buildings per SPEC_LOCK ADJ-05/ADJ-17."
+    ]
+  },
+  "mission_id": "06",
+  "name": "The Escape",
+  "difficulty": "hard",
+  "duration_minutes": 150,
+  "min_survivors": 6,
+  "layout": [
+    {
+      "tile_id": "4C",
+      "grid_pos": [
+        0,
+        0
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "2C",
+      "grid_pos": [
+        1,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "7B",
+      "grid_pos": [
+        2,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "tile_id": "3C",
+      "grid_pos": [
+        0,
+        1
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "1B",
+      "grid_pos": [
+        1,
+        1
+      ],
+      "rotation_deg": 90
+    },
+    {
+      "tile_id": "5D",
+      "grid_pos": [
+        2,
+        1
+      ],
+      "rotation_deg": 0
+    }
+  ],
+  "player_start": {
+    "tile_id": "7B",
+    "zone_id": "room_1"
+  },
+  "exit_zone": {
+    "tile_id": "7B",
+    "zone_id": "street_se"
+  },
+  "no_search_zones": [
+    {
+      "tile_id": "7B",
+      "zone_id": "room_1"
+    }
+  ],
+  "spawn_zones": [
+    {
+      "id": "spawn_1",
+      "tile_id": "5D",
+      "zone_id": "street_ne",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_2",
+      "tile_id": "1B",
+      "zone_id": "street_ne",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_3",
+      "tile_id": "5D",
+      "zone_id": "room_1",
+      "color": "red",
+      "active": true
+    },
+    {
+      "id": "spawn_4",
+      "tile_id": "7B",
+      "zone_id": "street_nw",
+      "color": "red",
+      "active": true
+    }
+  ],
+  "initial_zombies": [],
+  "doors": [
+    {
+      "tile_id": "4C",
+      "from_zone": "street_w",
+      "to_zone": "room_3",
+      "building_id": "4C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_06_01"
+    },
+    {
+      "tile_id": "2C",
+      "from_zone": "room_4",
+      "to_zone": "street_se",
+      "building_id": "2C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_06_02"
+    },
+    {
+      "tile_id": "7B",
+      "from_zone": "street_w",
+      "to_zone": "room_1",
+      "building_id": "7B_b1",
+      "state": "open",
+      "color": "standard",
+      "id": "door_06_03",
+      "smashed_door": true
+    },
+    {
+      "tile_id": "3C",
+      "from_zone": "room_3",
+      "to_zone": "street_e",
+      "building_id": "3C_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_06_04"
+    },
+    {
+      "tile_id": "1B",
+      "from_zone": "room_1",
+      "to_zone": "street_nw",
+      "building_id": "1B_b1",
+      "state": "closed",
+      "color": "standard",
+      "id": "door_06_05"
+    },
+    {
+      "tile_id": "5D",
+      "from_zone": "street_w",
+      "to_zone": "room_1",
+      "building_id": "5D_b1",
+      "state": "open",
+      "color": "standard",
+      "id": "door_06_06",
+      "smashed_door": true
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "police_car_1",
+      "type": "police_car",
+      "tile_id": "4C",
+      "zone_id": "street_w",
+      "drivable": true,
+      "searchable": true,
+      "search_limit": null,
+      "search_rule": "draw_until_weapon_discard_others_aaahh_interrupts"
+    },
+    {
+      "id": "pimpmobile_1",
+      "type": "pimpmobile",
+      "tile_id": "3C",
+      "zone_id": "street_e",
+      "drivable": true,
+      "searchable": true,
+      "search_limit": 1,
+      "search_rule": "random_unique_from_pool",
+      "unique_pool": [
+        "ma_shotgun",
+        "evil_twins"
+      ]
+    }
+  ],
+  "objectives": [],
+  "win_conditions": [
+    {
+      "type": "load_supplies_in_cars_and_exit",
+      "min_supply_cards": 6,
+      "allowed_items": [
+        "canned_food",
+        "rice",
+        "water"
+      ],
+      "escape_in_cars": true
+    }
+  ],
+  "special_rules": {
+    "allow_driving": true,
+    "load_supply_action_cost": 1,
+    "no_search_starting_zone": true,
+    "pimpmobile_search_once": true,
+    "pimpmobile_pool": [
+      "ma_shotgun",
+      "evil_twins"
+    ],
+    "police_car_repeatable_search": true,
+    "police_car_draw_until_weapon": true,
+    "police_car_aaahh_interrupts": true,
+    "pre_opened_buildings": [
+      "7B_b1",
+      "5D_b1"
+    ]
+  }
+}

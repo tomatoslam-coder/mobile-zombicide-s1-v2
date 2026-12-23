@@ -83,7 +83,10 @@ static func resolve_attack(state: CoreState.GameState, loader: DataLoader, sv: C
 			state.pending_prompt = CoreState.PendingPrompt.new(engine.next_prompt_id("reroll"), "REROLL_OFFER", sv.survivor_id, ["REROLL", "KEEP"], payload)
 			return {"ok": true, "paused": true, "rolls": rolls, "hits": hits, "pending_prompt": state.pending_prompt}
 
-	return finalize_hits(state, loader, sv, target_zone, mode, hits, dmg, free_target, target_order, [], bool(cmd.get("prompt_allocation", false)), engine, rolls)
+	var out: Dictionary = finalize_hits(state, loader, sv, target_zone, mode, hits, dmg, free_target, target_order, [], bool(cmd.get("prompt_allocation", false)), engine, rolls)
+	out["accuracy"] = acc
+	out["damage"] = dmg
+	return out
 
 
 static func resume_reroll_prompt(state: CoreState.GameState, loader: DataLoader, prompt: CoreState.PendingPrompt, choice: Dictionary, engine: Object) -> Dictionary:
@@ -105,10 +108,13 @@ static func resume_reroll_prompt(state: CoreState.GameState, loader: DataLoader,
 			p["hits"] = hits
 			p["rerolls_left"] = rerolls_left
 			state.pending_prompt = CoreState.PendingPrompt.new(engine.next_prompt_id("reroll"), "REROLL_OFFER", sv.survivor_id, ["REROLL", "KEEP"], p)
-			return {"ok": true, "paused": true, "rolls": rolls, "hits": hits, "pending_prompt": state.pending_prompt}
+			return {"ok": true, "paused": true, "rolls": rolls, "accuracy": int(p["accuracy"]), "damage": int(p["damage"]), "hits": hits, "pending_prompt": state.pending_prompt}
 
 	state.pending_prompt = null
-	return finalize_hits(state, loader, sv, String(p["target_zone"]), String(p["mode"]), hits, int(p["damage"]), bool(p["free_target"]), p["target_order"], [], bool(p["prompt_allocation"]), engine, rolls)
+	var out: Dictionary = finalize_hits(state, loader, sv, String(p["target_zone"]), String(p["mode"]), hits, int(p["damage"]), bool(p["free_target"]), p["target_order"], [], bool(p["prompt_allocation"]), engine, rolls)
+	out["accuracy"] = int(p["accuracy"])
+	out["damage"] = int(p["damage"])
+	return out
 
 
 static func resolve_car_ram(state: CoreState.GameState, loader: DataLoader, driver: CoreState.SurvivorState, car: CoreState.CarState, zone_id: String, engine: Object) -> Dictionary:
@@ -200,7 +206,7 @@ static func finalize_hits(
 				# Unkillable Tier 3 Fatty/Abomination absorbs all remaining ranged hits (H2-03)
 				hits_left = 0
 
-	return {"ok": true, "paused": state.pending_prompt != null, "rolls": rolls, "killed": killed, "wounded_survivors": wounded_svs}
+	return {"ok": true, "paused": state.pending_prompt != null, "rolls": rolls, "accuracy": -1, "damage": dmg, "killed": killed, "wounded_survivors": wounded_svs}
 
 
 static func resume_allocation_prompt(state: CoreState.GameState, loader: DataLoader, prompt: CoreState.PendingPrompt, choice: Dictionary, engine: Object) -> Dictionary:

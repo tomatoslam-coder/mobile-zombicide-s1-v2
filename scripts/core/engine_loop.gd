@@ -262,6 +262,9 @@ func _post_step_finalize(actor: CoreState.SurvivorState) -> void:
 	_check_win_loss()
 	if state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
 		return
+	if state.current_phase != CoreState.Phase.PLAYERS_PHASE:
+		_resume_zombies_phase_after_prompt()
+		return
 	if actor != null and actor.status == CoreState.SurvivorStatus.ALIVE and actor.ap_remaining <= 0:
 		actor.activated_this_turn = true
 	if _all_alive_activated():
@@ -270,6 +273,30 @@ func _post_step_finalize(actor: CoreState.SurvivorState) -> void:
 			run_end_phase()
 	elif actor == null or actor.activated_this_turn or actor.status != CoreState.SurvivorStatus.ALIVE:
 		_activate_next_survivor()
+
+
+func _resume_zombies_phase_after_prompt() -> void:
+	if state.current_phase == CoreState.Phase.ZOMBIES_ACTIVATION_STEP1:
+		state.current_phase = CoreState.Phase.ZOMBIES_ACTIVATION_RUNNERS_STEP2
+		var ev2: CoreState.InterruptEvent = CoreState.InterruptEvent.new("ZOMBIES_STEP2_RUNNERS", "runner", "ZOMBIES_PHASE")
+		if zombie_ai_runner.is_valid(): zombie_ai_runner.call(state, ev2)
+		else: ZombieAI.run_activation(state, loader, ev2, self)
+		process_interrupts()
+		_check_win_loss()
+		if state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
+			return
+	if state.current_phase == CoreState.Phase.ZOMBIES_ACTIVATION_RUNNERS_STEP2:
+		state.current_phase = CoreState.Phase.ZOMBIES_SPAWN
+		for sz: CoreState.SpawnZoneState in state.spawn_zones:
+			if not sz.is_active or state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
+				continue
+			var cid: int = DeckManager.draw_zombie_card(state, rng)
+			if cid > 0:
+				var sres: Dictionary = DeckManager.resolve_spawn_card(state, loader, cid, sz.zone_id, get_global_danger_level(), Callable(self, "next_zombie_uid"))
+				event_log.append({"type": "ZOMBIE_SPAWN", "zone_id": sz.zone_id, "card_id": cid, "result": sres})
+				process_interrupts()
+	if state.game_result == CoreState.GameResult.IN_PROGRESS and state.pending_prompt == null:
+		run_end_phase()
 
 
 func _check_win_loss() -> void:

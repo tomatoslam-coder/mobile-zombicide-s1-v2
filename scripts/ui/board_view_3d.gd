@@ -39,6 +39,18 @@ var _last_pointer_px: Vector2 = Vector2.ZERO
 var _touches: Dictionary = {}
 var _last_pinch_dist: float = 0.0
 var _token_positions: Array[Dictionary] = []
+var ui_blocked: bool = false
+var _block_until_frame: int = 0
+
+
+func block_input_for_frames(frames: int = 2) -> void:
+	_block_until_frame = maxi(_block_until_frame, Engine.get_process_frames() + frames)
+	_dragging = false
+	_drag_active = false
+
+
+func is_input_blocked() -> bool:
+	return ui_blocked or Engine.get_process_frames() <= _block_until_frame
 
 
 func _ready() -> void:
@@ -106,6 +118,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_input_blocked():
+		_dragging = false
+		_drag_active = false
+		return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
@@ -214,7 +230,7 @@ func refresh_tokens(state: CoreState.GameState) -> void:
 		var lbl: Label3D = _make_label("開" if d.state == CoreState.DoorStatus.OPEN else "門", Color.WHITE, 28)
 		lbl.position = mid + Vector3(0.0, 0.35, 0.0)
 		token_layer.add_child(lbl)
-		_token_positions.append({"kind": "door", "id": d.door_id, "pos": mid, "radius": 0.7})
+		_token_positions.append({"kind": "door", "id": d.door_id, "pos": mid, "radius": 1.10})
 
 	# Objectives
 	for ob: CoreState.ObjectiveState in state.objective_tokens:
@@ -222,13 +238,13 @@ func refresh_tokens(state: CoreState.GameState) -> void:
 			continue
 		var pos: Vector3 = zone_world_pos(state.zones[ob.zone_id]) + Vector3(-0.7, 0.14, -0.7)
 		var col: Color = _door_color(ob.color_or_role)
-		var box: MeshInstance3D = _make_box(Vector3(0.55, 0.20, 0.55), col)
+		var box: MeshInstance3D = _make_box(Vector3(0.70, 0.28, 0.70), col)
 		box.position = pos
 		token_layer.add_child(box)
-		var lbl: Label3D = _make_label("X", Color.WHITE, 36)
-		lbl.position = pos + Vector3(0.0, 0.32, 0.0)
+		var lbl: Label3D = _make_label("X", Color.WHITE, 42)
+		lbl.position = pos + Vector3(0.0, 0.40, 0.0)
 		token_layer.add_child(lbl)
-		_token_positions.append({"kind": "objective", "id": ob.objective_id, "pos": pos, "radius": 0.65})
+		_token_positions.append({"kind": "objective", "id": ob.objective_id, "pos": pos, "radius": 1.05})
 
 	# Cars
 	for car: CoreState.CarState in state.cars:
@@ -236,16 +252,16 @@ func refresh_tokens(state: CoreState.GameState) -> void:
 			continue
 		var pos: Vector3 = zone_world_pos(state.zones[car.zone_id]) + Vector3(0.75, 0.25, -0.55)
 		var col: Color = Color(0.88, 0.72, 0.16) if car.car_type == "pimpmobile" else Color(0.18, 0.38, 0.78)
-		var box: MeshInstance3D = _make_box(Vector3(1.1, 0.45, 0.65), col)
+		var box: MeshInstance3D = _make_box(Vector3(1.25, 0.55, 0.80), col)
 		box.position = pos
 		token_layer.add_child(box)
 		var tag: String = "改裝車" if car.car_type == "pimpmobile" else "警車"
 		if not car.stored_supplies.is_empty():
 			tag += " %d/6" % car.stored_supplies.size()
-		var lbl: Label3D = _make_label(tag, Color.WHITE, 26)
-		lbl.position = pos + Vector3(0.0, 0.45, 0.0)
+		var lbl: Label3D = _make_label(tag, Color.WHITE, 30)
+		lbl.position = pos + Vector3(0.0, 0.52, 0.0)
 		token_layer.add_child(lbl)
-		_token_positions.append({"kind": "car", "id": car.car_id, "pos": pos, "radius": 0.85})
+		_token_positions.append({"kind": "car", "id": car.car_id, "pos": pos, "radius": 1.30})
 
 	# Spawn zones
 	for sz: CoreState.SpawnZoneState in state.spawn_zones:
@@ -253,13 +269,13 @@ func refresh_tokens(state: CoreState.GameState) -> void:
 			continue
 		var pos: Vector3 = zone_world_pos(state.zones[sz.zone_id]) + Vector3(0.0, 0.12, 0.8)
 		var col: Color = Color(0.22, 0.48, 0.92) if sz.color == "blue" else Color(0.85, 0.16, 0.18)
-		var box: MeshInstance3D = _make_box(Vector3(0.75, 0.16, 0.75), col)
+		var box: MeshInstance3D = _make_box(Vector3(0.90, 0.22, 0.90), col)
 		box.position = pos
 		token_layer.add_child(box)
-		var lbl: Label3D = _make_label("SPAWN", Color.WHITE, 24)
-		lbl.position = pos + Vector3(0.0, 0.28, 0.0)
+		var lbl: Label3D = _make_label("SPAWN", Color.WHITE, 28)
+		lbl.position = pos + Vector3(0.0, 0.34, 0.0)
 		token_layer.add_child(lbl)
-		_token_positions.append({"kind": "spawn", "id": sz.spawn_id, "pos": pos, "radius": 0.7})
+		_token_positions.append({"kind": "spawn", "id": sz.spawn_id, "pos": pos, "radius": 1.10})
 
 
 func set_highlights(zone_labels: Dictionary, mode: String) -> void:
@@ -284,8 +300,8 @@ func set_highlights(zone_labels: Dictionary, mode: String) -> void:
 		highlight_layer.add_child(quad)
 		var txt: String = String(zone_labels[zid])
 		if not txt.is_empty():
-			var lbl: Label3D = _make_label(txt, Color(1.0, 0.98, 0.82), 28)
-			lbl.position = Vector3(pos.x, 0.12, pos.z)
+			var lbl: Label3D = _make_label(txt, Color(1.0, 0.98, 0.82), 34)
+			lbl.position = Vector3(pos.x, 0.14, pos.z)
 			lbl.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
 			highlight_layer.add_child(lbl)
 
@@ -336,7 +352,7 @@ func _end_pointer(pos: Vector2) -> void:
 	var was_drag: bool = _drag_active or pos.distance_to(_drag_start_px) >= DRAG_DEADZONE_PX
 	_dragging = false
 	_drag_active = false
-	if not was_drag:
+	if not was_drag and not is_input_blocked():
 		_pick_screen_point(pos)
 
 
@@ -350,16 +366,17 @@ func _pick_screen_point(screen_pos: Vector2) -> void:
 		return
 	var wp: Vector3 = hit as Vector3
 
-	# 1. Check active survivor standee click first
+	# 1. Active survivor priority: 48px screen-space snap OR 1.25m upright cylinder
 	if _state.survivors.has(_state.active_survivor_id):
 		var asv: CoreState.SurvivorState = _state.survivors[_state.active_survivor_id]
 		if asv.status == CoreState.SurvivorStatus.ALIVE and _state.zones.has(asv.zone_id):
-			var sp: Vector3 = zone_world_pos(_state.zones[asv.zone_id])
-			if Vector2(wp.x - sp.x, wp.z - sp.z).length() <= 0.75:
+			var sp: Vector3 = zone_world_pos(_state.zones[asv.zone_id]) + Vector3(0.0, 0.55, 0.0)
+			var screen_dist: float = camera.unproject_position(sp).distance_to(screen_pos)
+			if screen_dist <= 48.0 or Vector2(wp.x - sp.x, wp.z - sp.z).length() <= 1.25:
 				survivor_clicked.emit(asv.survivor_id)
 				return
 
-	# 2. Check direct manipulation tokens (doors, objectives, cars, spawns)
+	# 2. Direct manipulation tokens (doors, objectives, cars, spawns)
 	for t: Dictionary in _token_positions:
 		var tp: Vector3 = t["pos"]
 		if Vector2(wp.x - tp.x, wp.z - tp.z).length() <= float(t["radius"]):
@@ -370,7 +387,7 @@ func _pick_screen_point(screen_pos: Vector2) -> void:
 				"spawn": spawn_clicked.emit(String(t["id"]))
 			return
 
-	# 3. Check zone bbox hit
+	# 3. Ground zone bbox hit
 	var gx: float = wp.x / WORLD_SCALE
 	var gy: float = wp.z / WORLD_SCALE
 	for zid_v: Variant in _state.zones.keys():

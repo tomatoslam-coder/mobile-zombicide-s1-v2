@@ -170,24 +170,37 @@ func _pop_next_tour_step() -> void:
 func _create_standee(info: Dictionary) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = String(info["pid"]).replace(":", "_")
+	var kind: String = String(info["kind"])
+	var uid: String = String(info["id"])
 
 	var sp: Sprite3D = Sprite3D.new()
-	var cat: String = "survivors" if String(info["kind"]) == "survivor" else "zombies"
-	sp.texture = AssetResolver.resolve_texture(cat, String(info["id"]))
-	sp.pixel_size = 0.012
+	var cat: String = "survivors" if kind == "survivor" else "zombies"
+	sp.texture = AssetResolver.resolve_texture(cat, uid)
+	sp.pixel_size = 0.014
 	sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sp.scale = _standee_scale(kind, uid)
 	if bool(info.get("active", false)):
-		sp.modulate = Color(1.15, 1.15, 0.90)
+		sp.modulate = Color(1.22, 1.22, 0.92)
 	root.add_child(sp)
 
 	var lbl: Label3D = Label3D.new()
 	lbl.text = String(info["label"])
-	lbl.font_size = 24
-	lbl.modulate = Color(0.98, 0.98, 1.0) if String(info["kind"]) == "survivor" else Color(1.0, 0.82, 0.72)
+	lbl.font_size = 32
+	lbl.modulate = Color(0.98, 0.98, 1.0) if kind == "survivor" else Color(1.0, 0.88, 0.74)
 	lbl.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	lbl.position = Vector3(0.0, 0.72, 0.0)
+	lbl.position = Vector3(0.0, 0.88 * sp.scale.y, 0.0)
 	root.add_child(lbl)
 	return root
+
+
+func _standee_scale(kind: String, uid: String) -> Vector3:
+	if kind == "survivor":
+		return Vector3(1.0, 1.15, 1.0)
+	match uid:
+		"fatty": return Vector3(1.32, 1.08, 1.0)
+		"abomination": return Vector3(1.55, 1.50, 1.0)
+		"runner": return Vector3(0.92, 0.92, 1.0)
+		_: return Vector3(0.95, 0.95, 1.0)
 
 
 func _animate_move(node: Node3D, dest: Vector3) -> void:

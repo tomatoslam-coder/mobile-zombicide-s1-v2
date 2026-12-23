@@ -47,6 +47,7 @@ func setup_mission(mission_id: String, survivor_ids: Array[String], rng_seed: in
 
 	var deck_res: Dictionary = DeckManager.init_decks(state, loader, mcfg, rng)
 	var starting_pool: Array = deck_res.get("starting_pool", [])
+	MissionRules.setup_mission_rules(state, mcfg, rng)
 	_setup_spawns_objectives_cars_zombies(mcfg)
 	_setup_survivors(mcfg, survivor_ids, starting_pool)
 
@@ -82,9 +83,17 @@ func dispatch(cmd: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "NO_ACTIVE_SURVIVOR"}
 	state.active_survivor_id = active_sid
 
-	var res: Dictionary = Actions.execute(state, loader, actor, cmd, self)
+	var res: Dictionary
+	if Skills.can_handle_command(ctype):
+		res = Skills.execute_skill_command(state, loader, actor, cmd, self)
+	elif MissionRules.can_handle_command(ctype):
+		res = MissionRules.execute_mission_command(state, actor, cmd)
+	else:
+		res = Actions.execute(state, loader, actor, cmd, self)
 	if not bool(res.get("ok", false)):
 		return res
+	if ctype == "TAKE_OBJECTIVE":
+		res["mission_effects"] = MissionRules.on_objective_taken(state, loader, actor, String(res.get("objective_id", "")), rng, cmd)
 
 	if state.pending_prompt == null:
 		_post_step_finalize(actor)
@@ -107,6 +116,8 @@ func respond_prompt(prompt_id: String, choice: Dictionary) -> Dictionary:
 			res = Combat.resume_reroll_prompt(state, loader, prompt, choice, self)
 		"DAMAGE_ALLOCATION":
 			res = Combat.resume_allocation_prompt(state, loader, prompt, choice, self)
+		"ZOMBIE_DAMAGE_TARGET":
+			res = ZombieAI.resume_damage_target_prompt(state, loader, prompt, choice, self)
 		"WOUND_DISCARD":
 			res = _resolve_wound_discard(prompt, choice)
 		"LEVEL_UP_SKILL":
@@ -145,6 +156,8 @@ func process_interrupts() -> void:
 			"EXTRA_ACTIVATION":
 				if zombie_ai_runner.is_valid():
 					zombie_ai_runner.call(state, ev)
+				else:
+					ZombieAI.run_activation(state, loader, ev, self)
 				event_log.append({"type": "EXTRA_ACTIVATION", "zombie_type": ev.zombie_type, "source": ev.source})
 		_check_win_loss()
 
@@ -161,25 +174,34 @@ func get_global_danger_level() -> int:
 
 
 func run_zombies_phase() -> void:
+	for sv_v: Variant in state.survivors.values():
+		(sv_v as CoreState.SurvivorState).tough_used_this_zombies_phase = false
+
 	state.current_phase = CoreState.Phase.ZOMBIES_ACTIVATION_STEP1
+	var ev1: CoreState.InterruptEvent = CoreState.InterruptEvent.new("ZOMBIES_STEP1", "all", "ZOMBIES_PHASE")
 	if zombie_ai_runner.is_valid():
-		zombie_ai_runner.call(state, CoreState.InterruptEvent.new("ZOMBIES_STEP1", "all", "ZOMBIES_PHASE"))
+		zombie_ai_runner.call(state, ev1)
 	else:
-		event_log.append({"type": "ZOMBIES_STEP1_STUB", "turn": state.turn_number})
+		ZombieAI.run_activation(state, loader, ev1, self)
 	process_interrupts()
-	if state.game_result != CoreState.GameResult.IN_PROGRESS:
+	_check_win_loss()
+	if state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
 		return
 
 	state.current_phase = CoreState.Phase.ZOMBIES_ACTIVATION_RUNNERS_STEP2
+	var ev2: CoreState.InterruptEvent = CoreState.InterruptEvent.new("ZOMBIES_STEP2_RUNNERS", "runner", "ZOMBIES_PHASE")
 	if zombie_ai_runner.is_valid():
-		zombie_ai_runner.call(state, CoreState.InterruptEvent.new("ZOMBIES_STEP2_RUNNERS", "runner", "ZOMBIES_PHASE"))
+		zombie_ai_runner.call(state, ev2)
+	else:
+		ZombieAI.run_activation(state, loader, ev2, self)
 	process_interrupts()
-	if state.game_result != CoreState.GameResult.IN_PROGRESS:
+	_check_win_loss()
+	if state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
 		return
 
 	state.current_phase = CoreState.Phase.ZOMBIES_SPAWN
 	for sz: CoreState.SpawnZoneState in state.spawn_zones:
-		if not sz.is_active or state.game_result != CoreState.GameResult.IN_PROGRESS:
+		if not sz.is_active or state.game_result != CoreState.GameResult.IN_PROGRESS or state.pending_prompt != null:
 			continue
 		var cid: int = DeckManager.draw_zombie_card(state, rng)
 		if cid > 0:
@@ -200,7 +222,6 @@ func run_end_phase() -> void:
 		sv.has_searched_this_turn = false
 		sv.killed_zombie_this_turn = false
 		sv.once_per_turn_skills_used.clear()
-		sv.born_leader_pending_action = 0
 		for inst: CoreState.EquipmentInstance in sv.hand_slots + sv.reserve_slots:
 			if inst != null:
 				inst.is_loaded = true
@@ -254,9 +275,11 @@ func _post_step_finalize(actor: CoreState.SurvivorState) -> void:
 func _check_win_loss() -> void:
 	if mission_rules_hook.is_valid():
 		mission_rules_hook.call(state)
-		if state.game_result != CoreState.GameResult.IN_PROGRESS:
-			state.current_phase = CoreState.Phase.GAME_OVER
-			return
+	else:
+		MissionRules.evaluate_win_loss(state)
+	if state.game_result != CoreState.GameResult.IN_PROGRESS:
+		state.current_phase = CoreState.Phase.GAME_OVER
+		return
 
 	var alive_cnt: int = 0
 	for sv_v: Variant in state.survivors.values():
@@ -335,6 +358,7 @@ func _setup_survivors(mcfg: Dictionary, survivor_ids: Array[String], starting_po
 			var idx: int = rng.randi_range(0, starting_pool.size() - 1)
 			sv.hand_slots[0] = starting_pool[idx]
 			starting_pool.remove_at(idx)
+		Skills.apply_setup_skills(state, loader, sv)
 		state.survivors[sid] = sv
 
 
@@ -353,10 +377,7 @@ func _activate_next_survivor() -> void:
 
 
 func _prepare_survivor_ap(sv: CoreState.SurvivorState) -> void:
-	var tier: int = Combat.tier_for_xp(loader, sv.xp)
-	var tkey: String = DeckManager.DANGER_KEYS[tier]
-	var base_ap: int = int((loader.ruleset.get("danger_levels", {}).get("tiers", {}).get(tkey, {}) as Dictionary).get("ap", 3))
-	sv.ap_remaining = base_ap
+	Skills.prepare_survivor_turn(state, loader, sv)
 
 
 func _all_alive_activated() -> bool:

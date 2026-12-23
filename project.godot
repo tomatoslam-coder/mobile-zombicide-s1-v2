@@ -7,7 +7,8 @@ config_version=5
 
 config/name="Mobile Zombicide S1 v2"
 config/description="Clean-room headless-first tactical engine for Zombicide Season 1"
-config/version="2.0.0-m1"
+config/version="2.0.0-m4"
+run/main_scene="res://scenes/main_whitebox.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [debug]
@@ -16,6 +17,22 @@ gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=0
 gdscript/warnings/unsafe_property_access=0
 gdscript/warnings/unsafe_method_access=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom_font="res://assets/fonts/NotoSansTC-Regular.otf"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 

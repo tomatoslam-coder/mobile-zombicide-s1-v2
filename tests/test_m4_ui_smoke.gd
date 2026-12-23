@@ -77,6 +77,23 @@ func _test_font_floor_and_zero_emoji() -> bool:
 				if txt.unicode_at(i) >= 0x1F300: emoji_found = true
 	assert_true(min_seen >= 20, "M4-S03: enlarged mobile fonts >= 20px (min=%d)" % min_seen)
 	assert_eq(emoji_found, false, "M4-S03: zero Emoji across UI")
+	var top_bar: Control = hud.get_node_or_null("TopBar") as Control
+	assert_true(top_bar != null, "M4-S03: TopBar exists")
+	if top_bar != null:
+		assert_true(top_bar.size.y <= 72.0, "M4-S03: top_bar.size.y <= 72 (actual=%.1f)" % top_bar.size.y)
+	var upright_ok: bool = false
+	for sp_n: Node in hud.piece_renderer.find_children("*", "Sprite3D", true, false):
+		var sp: Sprite3D = sp_n as Sprite3D
+		if sp.rotation_degrees == Vector3.ZERO and sp.billboard == BaseMaterial3D.BILLBOARD_FIXED_Y and sp.position.y > 0.5:
+			upright_ok = true
+			break
+	if not upright_ok and hud.board_view != null and hud.board_view.world_root != null:
+		for sp_n: Node in hud.board_view.world_root.find_children("*", "Sprite3D", true, false):
+			var sp: Sprite3D = sp_n as Sprite3D
+			if sp.rotation_degrees == Vector3.ZERO and sp.billboard == BaseMaterial3D.BILLBOARD_FIXED_Y and sp.position.y > 0.5:
+				upright_ok = true
+				break
+	assert_true(upright_ok, "M4-S03: standee Sprite3D upright (BILLBOARD_FIXED_Y, rot=0, y=height*0.5)")
 	return true
 
 

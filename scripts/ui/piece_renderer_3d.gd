@@ -110,7 +110,7 @@ func sync_pieces(state: CoreState.GameState) -> void:
 				continue
 
 			var angle: float = (TAU * float(i)) / float(maxi(1, visible_cnt))
-			var slot_pos: Vector3 = center + Vector3(cos(angle) * radius, 0.45, sin(angle) * radius)
+			var slot_pos: Vector3 = center + Vector3(cos(angle) * radius, 0.02, sin(angle) * radius)
 			var is_new: bool = not _piece_nodes.has(pid)
 			var node: Node3D = _piece_nodes[pid] if not is_new else _create_standee(info)
 			node.visible = true
@@ -177,8 +177,12 @@ func _create_standee(info: Dictionary) -> Node3D:
 	var cat: String = "survivors" if kind == "survivor" else "zombies"
 	sp.texture = AssetResolver.resolve_texture(cat, uid)
 	sp.pixel_size = 0.014
-	sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sp.scale = _standee_scale(kind, uid)
+	var tex_h: float = float(sp.texture.get_height()) if sp.texture != null else 96.0
+	var world_h: float = tex_h * sp.pixel_size * sp.scale.y
+	sp.rotation_degrees = Vector3.ZERO
+	sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sp.position = Vector3(0.0, world_h * 0.5, 0.0)
 	if bool(info.get("active", false)):
 		sp.modulate = Color(1.22, 1.22, 0.92)
 	root.add_child(sp)
@@ -188,7 +192,7 @@ func _create_standee(info: Dictionary) -> Node3D:
 	lbl.font_size = 32
 	lbl.modulate = Color(0.98, 0.98, 1.0) if kind == "survivor" else Color(1.0, 0.88, 0.74)
 	lbl.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	lbl.position = Vector3(0.0, 0.88 * sp.scale.y, 0.0)
+	lbl.position = Vector3(0.0, world_h + 0.18, 0.0)
 	root.add_child(lbl)
 	return root
 

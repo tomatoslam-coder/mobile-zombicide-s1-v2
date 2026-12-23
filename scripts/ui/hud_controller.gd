@@ -13,7 +13,7 @@ var modal_inv_dmg: ModalInventoryDamage = null
 
 var interaction_mode: String = "move" # "move" | "attack" | "drive"
 var last_attack_highlights: Dictionary = {}
-var _top_bar: PanelContainer = null
+var _top_bar: Panel = null
 var _phase_label: Label = null
 var _progress_label: Label = null
 var _portrait_row: HBoxContainer = null
@@ -166,26 +166,36 @@ func trigger_sidebar_name_menu() -> void:
 
 
 func _build_hud_layout() -> void:
-	_top_bar = PanelContainer.new()
+	_top_bar = Panel.new()
 	_top_bar.name = "TopBar"
 	_top_bar.anchor_left = 0.0; _top_bar.anchor_right = 0.705
 	_top_bar.anchor_top = 0.0; _top_bar.anchor_bottom = 0.0
-	_top_bar.offset_left = 8; _top_bar.offset_top = 8; _top_bar.offset_right = -4; _top_bar.offset_bottom = 72
+	_top_bar.offset_left = 8; _top_bar.offset_top = 4; _top_bar.offset_right = -4; _top_bar.offset_bottom = 64
+	_top_bar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_top_bar.clip_contents = true
+	_top_bar.add_theme_stylebox_override("panel", AssetResolver.make_card_style(Color(0.10, 0.12, 0.16, 0.95), Color(0.36, 0.44, 0.56, 1.0)))
 	add_child(_top_bar)
 
 	var tb_row: HBoxContainer = HBoxContainer.new()
-	tb_row.add_theme_constant_override("separation", 8)
+	tb_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tb_row.offset_left = 8; tb_row.offset_right = -8; tb_row.offset_top = 0; tb_row.offset_bottom = 0
+	tb_row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	tb_row.add_theme_constant_override("separation", 6)
 	_top_bar.add_child(tb_row)
-	_phase_label = AssetResolver.make_label("第 1 回合 | 玩家階段", 22, Color(0.96, 0.98, 1.0))
+	_phase_label = AssetResolver.make_label("第 1 回合 | 玩家階段", 20, Color(0.96, 0.98, 1.0))
+	_phase_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_phase_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tb_row.add_child(_phase_label)
-	_progress_label = AssetResolver.make_label("X: 0/1", 22, Color(1.0, 0.88, 0.45))
+	_progress_label = AssetResolver.make_label("X: 0/1", 20, Color(1.0, 0.88, 0.45))
+	_progress_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_progress_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	tb_row.add_child(_progress_label)
 	_portrait_row = HBoxContainer.new()
-	_portrait_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_portrait_row.add_theme_constant_override("separation", 6)
+	_portrait_row.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_portrait_row.add_theme_constant_override("separation", 4)
 	tb_row.add_child(_portrait_row)
 
-	_fast_btn = AssetResolver.make_button("[快進 >>]", 22)
+	_fast_btn = AssetResolver.make_button("[快進 >>]", 20)
 	_fast_btn.toggle_mode = true
 	_fast_btn.toggled.connect(func(on: bool) -> void:
 		if piece_renderer != null:
@@ -193,7 +203,7 @@ func _build_hud_layout() -> void:
 			if on: piece_renderer.skip_tour()
 	)
 	tb_row.add_child(_fast_btn)
-	var dbg_btn: Button = AssetResolver.make_button("[測試]", 22)
+	var dbg_btn: Button = AssetResolver.make_button("[測試]", 20)
 	dbg_btn.pressed.connect(func() -> void:
 		_debug_panel.visible = not _debug_panel.visible
 		if _debug_panel.visible: _refresh_debug_log()
@@ -282,7 +292,7 @@ func _refresh_top_bar(st: CoreState.GameState) -> void:
 		elif sv.status == CoreState.SurvivorStatus.EXITED_BOARD: tag += "[撤]"
 		elif sv.activated_this_turn: tag += "[完]"
 		else: tag += "(%d)" % sv.ap_remaining
-		var pb: Button = AssetResolver.make_button(tag, 22)
+		var pb: Button = AssetResolver.make_button(tag, 20)
 		pb.disabled = sv.status != CoreState.SurvivorStatus.ALIVE or sv.activated_this_turn
 		pb.pressed.connect(func() -> void:
 			submit_command({"type": "SELECT_SURVIVOR", "survivor_id": sid})
